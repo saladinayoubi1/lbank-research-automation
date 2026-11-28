@@ -51,7 +51,7 @@ class FXRiskPreviewTests(unittest.TestCase):
         self.assertEqual(self.run_preview(evaluated_at="2026-08-03T06:02:00Z").reason_code,"signal_stale")
         self.assertEqual(self.run_preview(evaluated_at="2026-08-03T05:59:00Z").reason_code,"signal_timestamp_future")
     def test_wrong_quote(self):
-        self.s["reference_price"]="4000"
+        self.s["reference_price"]="4050.600"
         with self.assertRaises(RiskInputError):self.run_preview()
     def test_mismatched_terms(self):
         with self.assertRaises(RiskInputError):self.run_preview(terms=replace(self.t,max_notional_multiple="100"))
