@@ -255,11 +255,32 @@ class Protection:
     realized_net: Decimal
 
 
-def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...]) -> Protection:
+@dataclass(frozen=True)
+class SessionProtectionTerms:
+    """Explicit historical financing assumptions, not broker or risk approval."""
+    session_flat_ms: int
+    equity_before_entry: Decimal
+    margin_fraction: Decimal
+    stopout_fraction: Decimal
+
+    def __post_init__(self):
+        integer(self.session_flat_ms,"session flatten")
+        for field in ("equity_before_entry","margin_fraction","stopout_fraction"):
+            object.__setattr__(self,field,dec(getattr(self,field),field,
+                                             field!="stopout_fraction"))
+        require(self.margin_fraction<=1 and self.stopout_fraction<=1,
+                "invalid session protection fractions")
+
+
+def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...],
+            *, session_terms: SessionProtectionTerms | None = None) -> Protection:
     """Chronological stop and partial targets, no quote before the entry.
     Same entry timestamp: only adverse stop allowed; no favorable target.
     At later quotes stop first. Original stop remains unchanged after a partial.
     Fees for closed lots include entry/exit; no implied mark on remainder.
+    Optional explicit session terms reserve both fees on open lots, check margin
+    after stop and before target, then flatten any remainder on the first quote
+    at/after the cutoff. The cutoff must be covered; missing exit fails closed.
     """
     i=tape.instrument
     require(entry.research_only is True and entry.side in ("buy","sell"),"invalid entry")
@@ -277,6 +298,10 @@ def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...]) -> Protec
     for t in targets:i.lots(t.lots)
     require(all(p>entry.price if long else p<entry.price for p in prices),"invalid targets")
     require(all(a<b if long else a>b for a,b in zip(prices,prices[1:])),"target order")
+    if session_terms is not None:
+        require(isinstance(session_terms,SessionProtectionTerms),"invalid session terms")
+        require(entry.ms<session_terms.session_flat_ms<=tape.end_ms,
+                "flatten outside covered session")
     exit_side="sell" if long else "buy"
     remaining=entry.lots;done=[];net=Decimal(0);idx=0
     def close(t,lots,reason,limit=None):
@@ -290,8 +315,20 @@ def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...]) -> Protec
         if (q<=stop if long else q>=stop):
             close(t,remaining,"STOP");break
         if t.ms==entry.ms:continue
+        if session_terms is not None:
+            units=remaining*i.contract_units_per_lot
+            used_margin=entry.price*units*session_terms.margin_fraction
+            equity=(session_terms.equity_before_entry+net+
+                    (q-entry.price)*(1 if long else -1)*units-
+                    2*remaining*i.fee_per_lot_side)
+            if equity<=used_margin*session_terms.stopout_fraction:
+                close(t,remaining,"MARGIN_STOP");break
         while idx<len(targets) and (q>=targets[idx].price if long else q<=targets[idx].price):
             target=targets[idx];close(t,target.lots,"TARGET",target.price);idx+=1
         if remaining==0:break
+        if session_terms is not None and t.ms>=session_terms.session_flat_ms:
+            close(t,remaining,"SESSION_FLAT");break
+    if session_terms is not None:
+        require(remaining==0,"session flatten not observed")
     require(sum((f.lots for f in done),Decimal(0))+remaining==entry.lots,"quantity conservation")
     return Protection("CLOSED" if remaining==0 else "OPEN",tuple(done),remaining,net)
