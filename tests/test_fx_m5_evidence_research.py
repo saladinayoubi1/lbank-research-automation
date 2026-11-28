@@ -62,6 +62,10 @@ class M5EvidenceTests(unittest.TestCase):
     def test_financing_mismatch(self):
         c=self.context();c["session"]=replace(c["session"],margin_fraction=".02")
         with self.assertRaises(FXContractError):self.build(c)
+    def test_free_margin_binding(self):
+        c=self.context();r=self.build(c)
+        c["free_margin"]="499"
+        with self.assertRaises(FXContractError):verify_chain((r,),(c,))
     def test_duplicate_signal(self):
         c=self.context();r=self.build(c)
         r2=build_receipt(sequence=2,previous_digest=r["receipt_digest"],**c)
