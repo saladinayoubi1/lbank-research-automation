@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal as D
 from dataclasses import replace
-from fx_tick_research import Instrument, Tick, Tape, Intent, Target, execute, protect, tick_digest, FXContractError
+from fx_tick_research import Instrument, Tick, Tape, Intent, Target, execute, protect, tick_digest, FXContractError, SessionProtectionTerms
 
 class FXResearchTests(unittest.TestCase):
     def setUp(self):
@@ -93,6 +93,50 @@ class FXResearchTests(unittest.TestCase):
         self.assertEqual(a,execute(t,self.order()))
         self.assertEqual(protect(t,a.fill,"98",(Target("105",".02"),)),
                          protect(t,a.fill,"98",(Target("105",".02"),)))
+
+    def terms(self,flat=10,equity="500",margin=".01",stopout=".2"):
+        return SessionProtectionTerms(flat,equity,margin,stopout)
+    def test_session_flat_first_quote(self):
+        t=self.tape([(0,100,101),(1,100,101),(9,102,103),(11,103,104),(15,110,111)])
+        e=execute(t,self.order()).fill
+        p=protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms())
+        self.assertEqual(p.exits[0].reason,"SESSION_FLAT")
+        self.assertEqual(p.exits[0].ms,11)
+        self.assertEqual(p.exits[0].price,D("102.99"))
+    def test_target_priority_at_flat(self):
+        t=self.tape([(0,100,101),(1,100,101),(10,108,109)])
+        e=execute(t,self.order()).fill
+        p=protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms())
+        self.assertEqual(p.exits[0].reason,"TARGET")
+    def test_stop_priority_at_flat(self):
+        t=self.tape([(0,100,101),(1,100,101),(10,97,98)])
+        e=execute(t,self.order()).fill
+        self.assertEqual(protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms()).exits[0].reason,"STOP")
+    def test_margin_stop_before_flat(self):
+        t=self.tape([(0,100,101),(1,100,101),(2,"98.50","99.50"),(10,110,111)])
+        e=execute(t,self.order()).fill
+        p=protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms(equity="5"))
+        self.assertEqual(p.exits[0].reason,"MARGIN_STOP")
+        self.assertEqual(p.exits[0].price,D("98.49"))
+    def test_stop_priority_over_margin(self):
+        t=self.tape([(0,100,101),(1,100,101),(2,97,98)])
+        e=execute(t,self.order()).fill
+        self.assertEqual(protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms(equity="5")).exits[0].reason,"STOP")
+    def test_partial_then_flat(self):
+        t=self.tape([(0,100,101),(1,100,101),(5,104,105),(10,103,104)])
+        e=execute(t,self.order()).fill
+        p=protect(t,e,"98",(Target("104",".01"),Target("108",".01")),session_terms=self.terms())
+        self.assertEqual([x.reason for x in p.exits],["TARGET","SESSION_FLAT"])
+        self.assertEqual(p.remaining_lots,D(0))
+        self.assertEqual(p.realized_net,D("4.83"))
+    def test_missing_flat_quote_fails_closed(self):
+        t=self.tape([(0,100,101),(1,100,101),(9,102,103)])
+        e=execute(t,self.order()).fill
+        with self.assertRaises(FXContractError):protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms())
+    def test_flat_outside_coverage(self):
+        t=self.tape([(0,100,101),(1,100,101)])
+        e=execute(t,self.order()).fill
+        with self.assertRaises(FXContractError):protect(t,e,"98",(Target("108",".02"),),session_terms=self.terms(flat=101))
 
 if __name__=="__main__":
     unittest.main()
