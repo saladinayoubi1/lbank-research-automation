@@ -286,6 +286,14 @@ def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...],
     require(entry.research_only is True and entry.side in ("buy","sell"),"invalid entry")
     i.lots(entry.lots);i.price(entry.price)
     require(entry.fee==entry.lots*i.fee_per_lot_side,"entry fee mismatch")
+    require(entry.reason in ("MARKET","STOP","LIMIT"),"invalid entry reason")
+    i.price(entry.quote)
+    if entry.reason in ("MARKET","STOP"):
+        expected=entry.quote+(i.slippage_per_unit if entry.side=="buy" else -i.slippage_per_unit)
+        require(entry.price==expected,"entry quote/price mismatch")
+    else:
+        require(entry.price>=entry.quote if entry.side=="buy" else entry.price<=entry.quote,
+                "limit entry quote/price mismatch")
     require(any(t.ms==entry.ms and t.seq==entry.seq and
                 (t.ask if entry.side=="buy" else t.bid)==entry.quote for t in tape.ticks),"entry not bound to tape")
     stop=i.price(stop)
@@ -313,7 +321,7 @@ def protect(tape: Tape, entry: Fill, stop, targets: tuple[Target,...],
         if t.seq<entry.seq:continue
         q=t.bid if long else t.ask
         if (q<=stop if long else q>=stop):
-            close(t,remaining,"STOP");break
+            close(t,remaining,"ENTRY_STOP" if t.ms==entry.ms else "STOP");break
         if t.ms==entry.ms:continue
         if session_terms is not None:
             units=remaining*i.contract_units_per_lot
