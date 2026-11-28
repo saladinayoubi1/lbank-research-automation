@@ -103,8 +103,8 @@
     }
   },
   "latest_checkpoint": {
-    "checkpoint_date": "2026-09-25",
-    "observed_main_sha": "c33ef4d4255614fa5f71475226879b17796ab287",
+    "checkpoint_date": "2026-11-28",
+    "observed_main_sha": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
     "continuity_only": true,
     "completed_milestones": [
       "PRs #1411-#1416 merged sequentially after required checks; Multi-Pair Discovery v2 moved fresh runtime acquisition to the physical Bybit plane, removed WSL Node actions and all WSL Git fetches, and added digest-verified hosted artifact relays plus verified wheelhouse cache reuse",
@@ -138,7 +138,10 @@
       "Corrected MTF source 6e1b27e real run 36103201556 produced 0 base and 0 refined proposals across all 9 cells; no new Paper-eligible candidate and no repeated exact exhausted search.",
       "PR #1815 corrected fractional v2 fill inflation; real corrected-main v2 run 36102660134, artifact 10850490620, remained continue_research_no_promotion with locked conservative/stress failure.",
       "PR #1817 merged cross-workflow CI dependency and regression coverage at c33ef4d after exact-head targeted MTF/MP, cross-platform Test, Build Verification, permissions and fallback checks all passed.",
-      "Lenovo product read-only API still shows the original 181-bar prospective QUARANTINED state, conservative/stress 3 fills and Live/order/production authority false; physical installed GUI remains exact 5.1.0-77d23868."
+      "Lenovo product read-only API still shows the original 181-bar prospective QUARANTINED state, conservative/stress 3 fills and Live/order/production authority false; physical installed GUI remains exact 5.1.0-77d23868.",
+      "2026-11-28 owner-directed MR40 isolated Paper pause verified: zero fills, zero position, state hash unchanged; gold research checkpoint and frozen August holdout adapter verified; see #2865 and latest PROJECT_MEMORY.md entry. No Paper promotion.",
+      "2026-11-28 range recovery verified prefix-tail match and resumed existing August archive; partial reached 16297341/62707397 bytes. PR #2878 initial CI failure diagnosed and required PR metadata repaired. New CI required.",
+      "2026-11-28 second CI attempt: System Map and memory base binding passed. Test and Cloud Fallback failed on historical PR #1817 regression assertion; restored original historical record and recorded current main observation separately. Existing test and safety gates unchanged."
     ],
     "do_not_repeat_without_regression_evidence": [
       "WSL rootfs ownership/DACL recovery",
@@ -156,7 +159,9 @@
       "fixed Strategy Factory replay artifact ID 8867026863 or representation-sensitive legacy archive digest; use the unexpired manifest-bound replay-v2 selector and canonical semantic identity",
       "re-diagnosis of Multi-Pair Paper feedback run 34412163303 as an evidence or Bybit failure; PR #1430 proved it was isolated-job dependency provisioning and exact-main run 34414723066 verified the repair",
       "Windows Local/DR runner routing ambiguity or 2.336.0-to-2.337.0 migration repair unless new exact repository/runtime evidence shows regression",
-      "exact unchanged 6e1b27e MTF 9-cell zero-proposal exhausted replay or 81e81c8 historical v2 replay; use new preregistered economics-based hypotheses and genuinely uninspected future data instead"
+      "exact unchanged 6e1b27e MTF 9-cell zero-proposal exhausted replay or 81e81c8 historical v2 replay; use new preregistered economics-based hypotheses and genuinely uninspected future data instead",
+      "2026-11-28 gold screening 11 families/44 configurations and 991 recorded-trade checks (checkpoint SHA256 589d01b729f7e1e6a853f5466ad6844444c3ccfb7b65ef396a900b3443455597); MR40 pause; frozen August adapter (a6fb7c7e455ebe915fe763bd80d9455887fe3cc6d0107df1420cb940504fdff3). Resume only unfinished new-data validation.",
+      "August archive: preserve downloaded prefix; resume only after checking live download/process; no duplicate transfer. See #2865 comment 7243116679."
     ],
     "current_blocker": {
       "area": "strategy replacement after prospective Paper quarantine",
@@ -168,9 +173,9 @@
     "canonical_authority_fields_preserved": true
   },
   "current_evidence": {
-    "observed_main_sha": "c33ef4d4255614fa5f71475226879b17796ab287",
-    "observed_at_utc": "2026-09-25T06:39:13Z",
-    "state_commit_relationship": "Observed main parent PR #1817 at c33ef4d after required exact-head CI. The verified terminal Paper result, corrected historical research artifacts, and physically installed Lenovo GUI have independent, explicitly retained source identities; this continuity-only memory update cannot promote a failed Paper candidate.",
+    "observed_main_sha": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
+    "observed_at_utc": "2026-11-28T17:33:50Z",
+    "state_commit_relationship": "Current main SHA observed and matched PR #2878 base. Historical evidence retains original source and dates; this is a continuity-only refresh, not a re-certification of owner Paper or authority expansion.",
     "latest_main_change": {
       "pr": 1817,
       "summary": "Require shared MTF/MP executor integrity regressions in both targeted CI paths; no research/Paper gate or GUI runtime authority changed.",
@@ -639,6 +644,45 @@
       "new_strategy_promoted": false,
       "prospective_paper_984_quarantine_unchanged": true,
       "live_trading_authority": false
+    },
+    "current_main_observation": {
+      "sha": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
+      "merge_pr": 2860,
+      "scope": "Commit identity and merge message observed only; not runtime recertification. Historical latest_main_change retained under existing regression contract."
+    },
+    "fx_research_20261128": {
+      "status": "HOLD_RESEARCH_ONLY",
+      "issue": 2865,
+      "checkpoint_comment": 7244642175,
+      "implementation_pr": 2885,
+      "implementation_head": "7bf8516e4e6a1f63721813c239a6d53c2728f542",
+      "implementation_merged": false,
+      "ci_groups_passed": null,
+      "local_tests_passed": 93,
+      "august_full_signal_parity_sha256": "7e4dccf1de51fa29a04cb96d50c4e176a15cf38d9e6b30e7ac64f76f1ba03165",
+      "continuous_result_sha256": "db1d781e5bb6708bb3f8324c481311e596351f7c0a80a17379865f111f19bd9d",
+      "continuous_ledger_qa_sha256": "5626f2d51f403521469a6f98aa55d52ad3e9584cafa3f96dc3611824013053cd",
+      "continuous_initial_usd": "500.00",
+      "continuous_final_usd": "538.031",
+      "continuous_days": 83,
+      "continuous_trades": 44,
+      "continuous_dd_pct": "8.103372",
+      "main_contract_probe_sha256": "9f35b665946100f47d9e7a83d87afeb99d2bfb5797b9e93d07c751a3b9b240aa",
+      "owner_paper_requested": true,
+      "paper_admitted": false,
+      "paper_execution_enabled": false,
+      "live_execution_enabled": false,
+      "prospective_data_approved": false,
+      "independent_qualification": false,
+      "scope": "Previously inspected historical research; no runtime recertification.",
+      "prior_verified_ci_head": "a6c35fb83036d87932f9b0f4d7468ef2c97fe8bb",
+      "prior_verified_ci_groups": 5,
+      "legacy_risk_tests_passed": 48,
+      "m5_receipt_sha256": "78a8055a4f7224492bf417f9d38a3ff80332dfdeda6ccc3531508314d837af45",
+      "fx_risk_preview_receipt_sha256": "46d03b0ff1f6080c7f32b11ae13d0c7cfe4e9382660cc014b5304bd42c9a9e16",
+      "readonly_mt5_preflight_implemented": true,
+      "readonly_terminal_connected": false,
+      "fx_preview_authority": false
     }
   },
   "open_gates": {
@@ -716,6 +760,7 @@
   "next_autonomous_work": {
     "priority": "trading_engine_first",
     "order": [
+      "Owner-directed FX priority, #2865 checkpoint 7244642175: M5 receipt chain, continuous historical account diagnostic, FX risk preview and 93 FX + 48 legacy tests complete. No repeated backtests. Inspect installer retry, establish user-controlled read-only demo source and reviewed terms; independent PR review and FX M5 event/writer integration, independent qualification. Current PR #2885 CI pending. Preserve crypto writer and journal, MR40 stopped, no Paper admission or Live.",
       "keep bybit_btc_eth_regime_consensus_v1 quarantined and non-promotable; do not weaken or reinterpret the locked completion gates",
       "continue bounded Strategy Factory review only on verified current cursor; do not rerun unchanged exhausted corrected MTF/v2 historical neighborhoods. Predeclare a new economics-based, low-turnover/risk-robust Research hypothesis independently of the inspected holdout; reserve genuinely uninspected future data and require separate authentic prospective Paper plus deterministic risk review before any candidate admission",
       "continue persistent Paper runtime and strategy-discovery health work without fabricating freshness, qualification or prospective evidence",
