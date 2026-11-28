@@ -79,7 +79,14 @@ class FXResearchTests(unittest.TestCase):
     def test_same_timestamp_stop(self):
         t=self.tape([(0,100,101),(1,100,101),(1,97,98),(2,110,111)])
         e=execute(t,self.order()).fill
-        self.assertEqual(protect(t,e,"98",(Target("105",".02"),)).exits[0].price,D("96.99"))
+        x=protect(t,e,"98",(Target("105",".02"),)).exits[0]
+        self.assertEqual(x.price,D("96.99"))
+        self.assertEqual(x.reason,"ENTRY_STOP")
+    def test_entry_quote_price_mismatch(self):
+        t=self.tape([(0,100,101),(1,100,101),(2,106,107)])
+        e=execute(t,self.order()).fill
+        with self.assertRaises(FXContractError):
+            protect(t,replace(e,price=D("100")), "98",(Target("105",".02"),))
     def test_short_stop_ask(self):
         t=self.tape([(0,100,101),(1,100,101),(2,101,104)])
         e=execute(t,self.order("sell")).fill
