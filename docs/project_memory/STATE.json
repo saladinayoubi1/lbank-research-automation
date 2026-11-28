@@ -649,6 +649,32 @@
       "sha": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
       "merge_pr": 2860,
       "scope": "Commit identity and merge message observed only; not runtime recertification. Historical latest_main_change retained under existing regression contract."
+    },
+    "fx_research_20261128": {
+      "status": "HOLD_RESEARCH_ONLY",
+      "issue": 2865,
+      "checkpoint_comment": 7244436013,
+      "implementation_pr": 2885,
+      "implementation_head": "7110980cbd54994a7d7a3fcfc8c1d07a4a279acf",
+      "implementation_merged": false,
+      "ci_groups_passed": 5,
+      "local_tests_passed": 54,
+      "august_full_signal_parity_sha256": "7e4dccf1de51fa29a04cb96d50c4e176a15cf38d9e6b30e7ac64f76f1ba03165",
+      "continuous_result_sha256": "db1d781e5bb6708bb3f8324c481311e596351f7c0a80a17379865f111f19bd9d",
+      "continuous_ledger_qa_sha256": "5626f2d51f403521469a6f98aa55d52ad3e9584cafa3f96dc3611824013053cd",
+      "continuous_initial_usd": "500.00",
+      "continuous_final_usd": "538.031",
+      "continuous_days": 83,
+      "continuous_trades": 44,
+      "continuous_dd_pct": "8.103372",
+      "main_contract_probe_sha256": "9f35b665946100f47d9e7a83d87afeb99d2bfb5797b9e93d07c751a3b9b240aa",
+      "owner_paper_requested": true,
+      "paper_admitted": false,
+      "paper_execution_enabled": false,
+      "live_execution_enabled": false,
+      "prospective_data_approved": false,
+      "independent_qualification": false,
+      "scope": "Previously inspected historical research; no runtime recertification."
     }
   },
   "open_gates": {
@@ -726,7 +752,7 @@
   "next_autonomous_work": {
     "priority": "trading_engine_first",
     "order": [
-      "Owner-directed temporary priority: keep MR40 paused; verify other legacy entry suspension without disabling open-position exits. Complete independent gold holdout qualification, real broker terms and FX contract #2865 before any Paper admission. Read the 2026-11-28 PROJECT_MEMORY entry and current issue before dispatch; no duplicate completed work or Live authority.",
+      "Owner-directed FX priority: MR40 paused; do not restart or modify existing Paper writer/journal. #2865/#2885 final-head historical replay and 54 local tests complete; continuous USD500 diagnostic +38.031, all 44 ledger checks complete. Read latest #2865 comment 7244436013 and current_evidence.fx_research_20261128; do not repeat. Next reviewed FX-specific M5 event/risk integration, approved read-only prospective data and actual terms, independent qualification and Paper readiness. No Live or bypass of Risk.",
       "keep bybit_btc_eth_regime_consensus_v1 quarantined and non-promotable; do not weaken or reinterpret the locked completion gates",
       "continue bounded Strategy Factory review only on verified current cursor; do not rerun unchanged exhausted corrected MTF/v2 historical neighborhoods. Predeclare a new economics-based, low-turnover/risk-robust Research hypothesis independently of the inspected holdout; reserve genuinely uninspected future data and require separate authentic prospective Paper plus deterministic risk review before any candidate admission",
       "continue persistent Paper runtime and strategy-discovery health work without fabricating freshness, qualification or prospective evidence",
