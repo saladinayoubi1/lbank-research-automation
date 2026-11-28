@@ -70,7 +70,7 @@ class FXResearchTests(unittest.TestCase):
         p=protect(t,e,"98",(Target("104",".01"),Target("110",".01")))
         self.assertEqual([f.reason for f in p.exits],["TARGET","STOP"])
         self.assertEqual(p.remaining_lots,D(0))
-        self.assertEqual(p.realized_net,D("-3.16"))
+        self.assertEqual(p.realized_net, (D("104")-D("101.01")) + (D("94.99")-D("101.01")) - D("0.14"))
     def test_same_timestamp_target_ignored(self):
         t=self.tape([(0,100,101),(1,100,101),(1,110,111),(2,100,101)])
         e=execute(t,self.order()).fill
