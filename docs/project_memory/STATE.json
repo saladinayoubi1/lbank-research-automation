@@ -653,12 +653,12 @@
     "fx_research_20261128": {
       "status": "HOLD_RESEARCH_ONLY",
       "issue": 2865,
-      "checkpoint_comment": 7244436013,
+      "checkpoint_comment": 7244642175,
       "implementation_pr": 2885,
-      "implementation_head": "7110980cbd54994a7d7a3fcfc8c1d07a4a279acf",
+      "implementation_head": "7bf8516e4e6a1f63721813c239a6d53c2728f542",
       "implementation_merged": false,
-      "ci_groups_passed": 5,
-      "local_tests_passed": 54,
+      "ci_groups_passed": null,
+      "local_tests_passed": 93,
       "august_full_signal_parity_sha256": "7e4dccf1de51fa29a04cb96d50c4e176a15cf38d9e6b30e7ac64f76f1ba03165",
       "continuous_result_sha256": "db1d781e5bb6708bb3f8324c481311e596351f7c0a80a17379865f111f19bd9d",
       "continuous_ledger_qa_sha256": "5626f2d51f403521469a6f98aa55d52ad3e9584cafa3f96dc3611824013053cd",
@@ -674,7 +674,15 @@
       "live_execution_enabled": false,
       "prospective_data_approved": false,
       "independent_qualification": false,
-      "scope": "Previously inspected historical research; no runtime recertification."
+      "scope": "Previously inspected historical research; no runtime recertification.",
+      "prior_verified_ci_head": "a6c35fb83036d87932f9b0f4d7468ef2c97fe8bb",
+      "prior_verified_ci_groups": 5,
+      "legacy_risk_tests_passed": 48,
+      "m5_receipt_sha256": "78a8055a4f7224492bf417f9d38a3ff80332dfdeda6ccc3531508314d837af45",
+      "fx_risk_preview_receipt_sha256": "46d03b0ff1f6080c7f32b11ae13d0c7cfe4e9382660cc014b5304bd42c9a9e16",
+      "readonly_mt5_preflight_implemented": true,
+      "readonly_terminal_connected": false,
+      "fx_preview_authority": false
     }
   },
   "open_gates": {
@@ -752,7 +760,7 @@
   "next_autonomous_work": {
     "priority": "trading_engine_first",
     "order": [
-      "Owner-directed FX priority: MR40 paused; do not restart or modify existing Paper writer/journal. #2865/#2885 final-head historical replay and 54 local tests complete; continuous USD500 diagnostic +38.031, all 44 ledger checks complete. Read latest #2865 comment 7244436013 and current_evidence.fx_research_20261128; do not repeat. Next reviewed FX-specific M5 event/risk integration, approved read-only prospective data and actual terms, independent qualification and Paper readiness. No Live or bypass of Risk.",
+      "Owner-directed FX priority, #2865 checkpoint 7244642175: M5 receipt chain, continuous historical account diagnostic, FX risk preview and 93 FX + 48 legacy tests complete. No repeated backtests. Inspect installer retry, establish user-controlled read-only demo source and reviewed terms; independent PR review and FX M5 event/writer integration, independent qualification. Current PR #2885 CI pending. Preserve crypto writer and journal, MR40 stopped, no Paper admission or Live.",
       "keep bybit_btc_eth_regime_consensus_v1 quarantined and non-promotable; do not weaken or reinterpret the locked completion gates",
       "continue bounded Strategy Factory review only on verified current cursor; do not rerun unchanged exhausted corrected MTF/v2 historical neighborhoods. Predeclare a new economics-based, low-turnover/risk-robust Research hypothesis independently of the inspected holdout; reserve genuinely uninspected future data and require separate authentic prospective Paper plus deterministic risk review before any candidate admission",
       "continue persistent Paper runtime and strategy-discovery health work without fabricating freshness, qualification or prospective evidence",
