@@ -140,7 +140,8 @@
       "PR #1817 merged cross-workflow CI dependency and regression coverage at c33ef4d after exact-head targeted MTF/MP, cross-platform Test, Build Verification, permissions and fallback checks all passed.",
       "Lenovo product read-only API still shows the original 181-bar prospective QUARANTINED state, conservative/stress 3 fills and Live/order/production authority false; physical installed GUI remains exact 5.1.0-77d23868.",
       "2026-11-28 owner-directed MR40 isolated Paper pause verified: zero fills, zero position, state hash unchanged; gold research checkpoint and frozen August holdout adapter verified; see #2865 and latest PROJECT_MEMORY.md entry. No Paper promotion.",
-      "2026-11-28 range recovery verified prefix-tail match and resumed existing August archive; partial reached 16297341/62707397 bytes. PR #2878 initial CI failure diagnosed and required PR metadata repaired. New CI required."
+      "2026-11-28 range recovery verified prefix-tail match and resumed existing August archive; partial reached 16297341/62707397 bytes. PR #2878 initial CI failure diagnosed and required PR metadata repaired. New CI required.",
+      "2026-11-28 second CI attempt: System Map and memory base binding passed. Test and Cloud Fallback failed on historical PR #1817 regression assertion; restored original historical record and recorded current main observation separately. Existing test and safety gates unchanged."
     ],
     "do_not_repeat_without_regression_evidence": [
       "WSL rootfs ownership/DACL recovery",
@@ -176,8 +177,8 @@
     "observed_at_utc": "2026-11-28T17:33:50Z",
     "state_commit_relationship": "Current main SHA observed and matched PR #2878 base. Historical evidence retains original source and dates; this is a continuity-only refresh, not a re-certification of owner Paper or authority expansion.",
     "latest_main_change": {
-      "pr": 2860,
-      "summary": "Observed main merge message: fix(paper): preserve owner account and verify Windows cutover. Only commit identity/message observed here; runtime acceptance not independently revalidated.",
+      "pr": 1817,
+      "summary": "Require shared MTF/MP executor integrity regressions in both targeted CI paths; no research/Paper gate or GUI runtime authority changed.",
       "architecture_or_core_goal_change_observed": false,
       "core_goal_change_observed": false,
       "meaningful_operational_change_observed": true
@@ -643,6 +644,11 @@
       "new_strategy_promoted": false,
       "prospective_paper_984_quarantine_unchanged": true,
       "live_trading_authority": false
+    },
+    "current_main_observation": {
+      "sha": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
+      "merge_pr": 2860,
+      "scope": "Commit identity and merge message observed only; not runtime recertification. Historical latest_main_change retained under existing regression contract."
     }
   },
   "open_gates": {
