@@ -139,16 +139,30 @@ def evaluate_risk(
     *,
     evaluated_at: str,
 ) -> RiskDecision:
+    return _evaluate_risk_core(signal, state, policy, evaluated_at=evaluated_at, fx_preview=False)
+
+
+FX_PREVIEW_POLICY_KEYS = (POLICY_KEYS - {"max_position_fraction", "max_aggregate_fraction"}) | {
+    "max_position_notional_multiple", "max_aggregate_notional_multiple"
+}
+
+
+def _evaluate_risk_core(signal, state, policy, *, evaluated_at, fx_preview):
     signal = _exact(signal, SIGNAL_KEYS, "signal")
     state = _exact(state, STATE_KEYS, "state")
-    policy = _exact(policy, POLICY_KEYS, "policy")
+    policy = _exact(policy, FX_PREVIEW_POLICY_KEYS if fx_preview else POLICY_KEYS, "policy")
 
     for field in ("policy_id", "policy_version"):
         if not isinstance(policy[field], str) or not policy[field] or len(policy[field]) > 128:
             raise RiskInputError(f"policy.{field} must be a non-empty bounded string")
 
-    max_position_fraction = _bounded_fraction(policy["max_position_fraction"], "policy.max_position_fraction")
-    max_aggregate_fraction = _bounded_fraction(policy["max_aggregate_fraction"], "policy.max_aggregate_fraction")
+    if fx_preview:
+        # Explicit USD-notional multiples, never margin-valued fake exposure.
+        max_position_fraction = _decimal(policy["max_position_notional_multiple"], "policy.max_position_notional_multiple", positive=True)
+        max_aggregate_fraction = _decimal(policy["max_aggregate_notional_multiple"], "policy.max_aggregate_notional_multiple", positive=True)
+    else:
+        max_position_fraction = _bounded_fraction(policy["max_position_fraction"], "policy.max_position_fraction")
+        max_aggregate_fraction = _bounded_fraction(policy["max_aggregate_fraction"], "policy.max_aggregate_fraction")
     max_daily_loss_fraction = _bounded_fraction(policy["max_daily_loss_fraction"], "policy.max_daily_loss_fraction")
     max_drawdown_fraction = _bounded_fraction(policy["max_drawdown_fraction"], "policy.max_drawdown_fraction")
     min_stop_distance_fraction = _bounded_fraction(policy["min_stop_distance_fraction"], "policy.min_stop_distance_fraction")
@@ -256,3 +270,54 @@ def evaluate_risk(
         proposed_notional=proposed,
         resulting_exposure=resulting,
     )
+
+
+@dataclass(frozen=True)
+class FXRiskPreview:
+    """Candidate policy arithmetic. Deliberately not an executable RiskDecision."""
+    status: str
+    reason_code: str
+    proposed_notional: Decimal
+    resulting_exposure: Decimal
+    required_margin: Decimal | None = None
+    planned_loss: Decimal | None = None
+    risk_budget: Decimal | None = None
+    paper_execution_authority: bool = False
+
+
+def preview_fx_risk(signal, state, policy, *, evaluated_at, instrument, terms,
+                    bid, ask, free_margin):
+    """Versioned FX review candidate using the same core safety gates as v1.
+
+    Requires explicit FX multiples, exact lot/contract terms and executable
+    quote-side price. No defaults, no ability to grant Paper execution.
+    Caller-supplied policy and source are research inputs, not trusted approval.
+    This path must never be dispatched by the existing Paper writer.
+    """
+    from fx_tick_research import Instrument, dec
+    from fx_tick_finance_research import ResearchTerms, assess_entry
+    if not isinstance(instrument, Instrument) or not isinstance(terms, ResearchTerms):
+        raise RiskInputError("missing explicit FX instrument/economics")
+    core = _evaluate_risk_core(signal,state,policy,evaluated_at=evaluated_at,fx_preview=True)
+    if not core.allowed:
+        return FXRiskPreview("REJECTED",core.reason_code,core.proposed_notional,core.resulting_exposure)
+    if signal["symbol"] != instrument.symbol or signal["timeframe"] != "minute5":
+        raise RiskInputError("FX instrument or M5 binding mismatch")
+    if terms.max_notional_multiple != _decimal(policy["max_aggregate_notional_multiple"],"max aggregate multiple",positive=True):
+        raise RiskInputError("FX aggregate limit mismatch")
+    units = _decimal(signal["quantity"],"actual contract units",positive=True)
+    lots = instrument.lots(units/instrument.contract_units_per_lot)
+    bid=instrument.price(bid);ask=instrument.price(ask)
+    side="buy" if signal["side"]=="long" else "sell"
+    entry=ask+instrument.slippage_per_unit if side=="buy" else bid-instrument.slippage_per_unit
+    if _decimal(signal["reference_price"],"reference price",positive=True)!=entry:
+        raise RiskInputError("reference must equal executable adverse quote")
+    instrument.price(signal["target_price"])
+    economic=assess_entry(instrument,terms,side=side,lots=lots,bid=bid,ask=ask,
+                          stop=signal["stop_price"],equity=state["equity"],free_margin=free_margin,
+                          aggregate_notional=state["current_exposure"])
+    if economic.notional!=core.proposed_notional:
+        raise RiskInputError("notional binding mismatch")
+    return FXRiskPreview("REVIEW_REQUIRED" if economic.status=="WITHIN_RESEARCH_ASSUMPTIONS" else "REJECTED",
+                         economic.status,core.proposed_notional,core.resulting_exposure,
+                         economic.required_margin,economic.planned_loss,economic.risk_budget)
