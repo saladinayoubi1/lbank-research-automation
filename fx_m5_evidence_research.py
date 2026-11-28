@@ -126,7 +126,7 @@ def build_receipt(tape: Tape, signal: M5Intent, terms: ResearchTerms,
               source_normalized_sha256=tape.normalized_sha256,
               instrument=plain(asdict(i)),signal=plain(asdict(signal)),
               terms=plain(asdict(terms)),session=plain(asdict(session)),
-              risk_input_digest=hash_obj(dict(signal=risk_signal,state=risk_state,policy=risk_policy,evaluated_at=evaluated_at)),
+              risk_input_digest=hash_obj(dict(signal=risk_signal,state=risk_state,policy=risk_policy,evaluated_at=evaluated_at,free_margin=str(dec(free_margin,"free margin")),aggregate_notional=str(dec(aggregate_notional,"aggregate notional")))),
               existing_risk=plain(asdict(legacy)),economics=plain(asdict(economic)),
               entry=plain(asdict(f)),protection=plain(asdict(protection)),
               currency="USD",quantity_unit="lot",contract_unit="instrument_base_unit",
@@ -142,7 +142,7 @@ def verify_chain(receipts, contexts):
     """
     require(isinstance(receipts,tuple) and isinstance(contexts,tuple) and
             0<len(receipts)==len(contexts)<=100_000,"invalid evidence collection")
-    prev=GENESIS;seen=set();last_exit=-1
+    prev=GENESIS;seen=set();last_exit=-1;cash=None;identity=None
     for seq,(stored,context) in enumerate(zip(receipts,contexts),1):
         require(isinstance(stored,dict) and isinstance(context,dict),"invalid evidence item")
         rebuilt=build_receipt(sequence=seq,previous_digest=prev,**context)
@@ -152,6 +152,11 @@ def verify_chain(receipts, contexts):
         require(stored["entry"]["ms"]>last_exit,"overlap or nonchronological entry")
         exits=stored["protection"]["exits"]
         require(bool(exits) and stored["protection"]["status"]=="CLOSED","unclosed receipt")
+        start=dec(stored["session"]["equity_before_entry"],"opening equity",True)
+        lane=(stored["instrument"],stored["signal"]["strategy_id"],stored["signal"]["strategy_version"],stored["terms"])
+        require(identity is None or lane==identity,"mixed instrument/strategy/terms in chain")
+        require(cash is None or start==cash,"continuous equity mismatch")
+        cash=start+Decimal(stored["protection"]["realized_net"]);identity=lane
         seen.add(signal);last_exit=exits[-1]["ms"];prev=stored["receipt_digest"]
     return dict(status="VERIFIED_RESEARCH_EVIDENCE_ONLY",count=len(receipts),tail_digest=prev,
                 paper_execution_authority=False,live_execution_authority=False)
