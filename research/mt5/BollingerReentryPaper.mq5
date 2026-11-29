@@ -2,7 +2,7 @@
 // Native MT5 forward research shadow ledger. No broker orders, no Python or external runtime.
 // Separate from historical tester. Never erase observed fills after a data fault.
 #property strict
-#property version "1.00"
+#property version "1.01"
 #property description "XAUUSD M5 forward virtual research; demo feed only; no broker orders"
 
 input int ServerUtcOffsetMinutes=9999;  // Explicit verified fixed UTC offset; UTC custom ticks = 0
@@ -102,7 +102,8 @@ int SizeUnits(const double equity,const double dist) {
    return (int)MathMin(1000.0,MathFloor(equity*RISK/(dist+SLIP+FEE_PER_UNIT)+1e-9));
 }
 void Invalidate(const string reason) {
-   if(!bad_day) fail_reason=reason;
+   if(bad_day)return;
+   fail_reason=reason;
    bad_day=true;
    if(forward_mode) {
       pending_side=0;
@@ -168,10 +169,12 @@ void CommitDay() {
    if(active_day<0) return;
    if(forward_mode) {
       if(side!=0){Halt("SESSION_ENDED_WITH_UNRESOLVED_POSITION",last_ms);return;}
-      if(bad_day||slot!=BAR_COUNT-1||first_ms<0||last_ms<0||active_day+END_MS-last_ms>GAP_MS)rejected_days++;
+      bool incomplete=bad_day||slot!=BAR_COUNT-1||first_ms<0||last_ms<0||
+         first_ms-active_day-START_MS>GAP_MS||active_day+END_MS-last_ms>GAP_MS;
+      if(incomplete)rejected_days++;
       else admitted++;
       total_signals+=day_signals;total_rejects+=day_rejects;total_busy+=day_busy;
-      if(!Record("SESSION_END",last_ms,bad_day?"INCOMPLETE":"END"))Halt("JOURNAL_WRITE_FAILED",last_ms);
+      if(!Record("SESSION_END",last_ms,incomplete?"INCOMPLETE":"END"))Halt("JOURNAL_WRITE_FAILED",last_ms);
       active_day=-1;pending_side=0;ArrayResize(day_trades,0);return;
    }
    if(slot!=BAR_COUNT-1 || first_ms<0 || last_ms<0 ||
@@ -293,7 +296,24 @@ bool RunSelfTests() {
    ResetDay(day+5*DAY_MS);pending_side=1;distance=2;observed_ms=active_day+START_MS;signal_ms=observed_ms;
    OpenPending(observed_ms+1,4000,4000.1);Invalidate("FIXTURE_GAP_OPEN");
    ok=Check(halted&&side==1&&units>0&&MathAbs(cash-saved)<1e-8,"forward_unresolved_halt")&&ok;
+   ResetDay(day+6*DAY_MS);
+   Invalidate("FIRST_FAILURE");Invalidate("SECOND_FAILURE");
+   ok=Check(fail_reason=="FIRST_FAILURE","retain_first_fault")&&ok;
+   int rejected_before=rejected_days;
+   ResetDay(day+7*DAY_MS);Feed(active_day+START_MS,4000,4000.1);CommitDay();
+   ok=Check(rejected_days==rejected_before+1,"partial_session_rejected")&&ok;
    forward_mode=false;fixture_mode=false;halted=false;active_day=-1;side=0;pending_side=0;
+   string fixture="BR_JOURNAL_FIXTURE_"+IntegerToString((long)GetTickCount64())+".csv";
+   int f=OpenNewJournal(fixture);
+   bool created=f!=INVALID_HANDLE;
+   if(created){FileWrite(f,"PRESERVE");FileFlush(f);FileClose(f);}
+   int duplicate=OpenNewJournal(fixture);
+   if(duplicate!=INVALID_HANDLE)FileClose(duplicate);
+   int readback=FileOpen(fixture,FILE_READ|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+   bool preserved=false;
+   if(readback!=INVALID_HANDLE){preserved=(FileReadString(readback)=="PRESERVE");FileClose(readback);}
+   ok=Check(created&&duplicate==INVALID_HANDLE&&preserved,"journal_no_overwrite")&&ok;
+   if(created)FileDelete(fixture,FILE_COMMON);
    return ok;
 }
 bool ValidTag() {
@@ -314,6 +334,15 @@ bool ContractOK() {
       MathAbs(SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP)-.01)<1e-8 &&
       SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX)>=10.0;
 }
+// Open read/write without truncation. Hold write exclusivity and inspect size
+// after acquiring the handle, closing the existence-check race.
+int OpenNewJournal(const string path) {
+   if(FileIsExist(path,FILE_COMMON))return INVALID_HANDLE;
+   int h=FileOpen(path,FILE_READ|FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON|FILE_SHARE_READ,',');
+   if(h==INVALID_HANDLE)return INVALID_HANDLE;
+   if(FileSize(h)!=0){FileClose(h);return INVALID_HANDLE;}
+   return h;
+}
 int OnInit() {
    if(MQLInfoInteger(MQL_TESTER)) {
       if(!SelfTestOnly||MQLInfoInteger(MQL_OPTIMIZATION))return INIT_FAILED;
@@ -331,7 +360,7 @@ int OnInit() {
    string path="BR_FORWARD_"+RunTag+".csv";
    // Exclusive writer; existing run cannot be reset by a restart.
    if(FileIsExist(path,FILE_COMMON)){Print("BR_PAPER_BLOCKED: existing run; preserve ledger and reconcile before restarting");return INIT_FAILED;}
-   journal=FileOpen(path,FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON|FILE_SHARE_READ,',');
+   journal=OpenNewJournal(path);
    if(journal==INVALID_HANDLE)return INIT_FAILED;
    if(FileWrite(journal,"seq","event","utc_ms","detail","side","units_oz","entry","stop","target","cash_usd")==0){
       FileClose(journal);journal=INVALID_HANDLE;return INIT_FAILED;
