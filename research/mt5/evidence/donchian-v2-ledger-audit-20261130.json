@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "scenario": 0,
+      "net": -9.44,
+      "trades": 40,
+      "dd": 12.709901563404749,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "21.380",
+        "2026-09": "17.780",
+        "2026-10": "-52.140",
+        "2026-11": "3.540"
+      },
+      "summary_sha": "0ab2bad1e54a376637a1859a8fed354d30c28e3964436676fc7ada97c12d56bb",
+      "ledger_sha": "eb7e66c39056245b3158c1cd242834f24616d6615fea33e6e111cb9cc4e6f774"
+    },
+    {
+      "scenario": 1,
+      "net": 20.92,
+      "trades": 19,
+      "dd": 6.225851934591932,
+      "overruns": 1,
+      "errors": [],
+      "monthly": {
+        "2026-08": "36.180",
+        "2026-09": "-9.530",
+        "2026-10": "0.200",
+        "2026-11": "-5.930"
+      },
+      "summary_sha": "b32ff0752e5d819b651025419c1b57145c24da07367f823aed519b6623673978",
+      "ledger_sha": "bb8c29cb18bc92489ee1f4805038c89e83554cb8c85c29da74d96b148c7bfe0a"
+    },
+    {
+      "scenario": 2,
+      "net": -27.1,
+      "trades": 20,
+      "dd": 8.225853801741854,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-5.990",
+        "2026-09": "8.170",
+        "2026-10": "-33.260",
+        "2026-11": "3.980"
+      },
+      "summary_sha": "c1d2d5797ce99532e8d64f6b8998e12ddc4346b8bc5d1af22be4d227f6b5df38",
+      "ledger_sha": "96ac405d103ade0d53e03fae8d7f1bf9990fdf42ccbe4e38ce4868499bc7dfb4"
+    },
+    {
+      "scenario": 3,
+      "net": -37.88,
+      "trades": 17,
+      "dd": 8.372,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-13.710",
+        "2026-09": "-8.850",
+        "2026-10": "-19.300",
+        "2026-11": "3.980"
+      },
+      "summary_sha": "3e4fce6fe5fe8d5ae6cfaa20e0a76b7e730046e7b061f1aa64acb46b20a3d163",
+      "ledger_sha": "7e65bd7b1217546300a8e931d2d84c2a77d3d73520890517560ca8090acb2c00"
+    },
+    {
+      "scenario": 4,
+      "net": 11,
+      "trades": 36,
+      "dd": 10.553151762150128,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "25.730",
+        "2026-09": "17.780",
+        "2026-10": "-35.710",
+        "2026-11": "3.200"
+      },
+      "summary_sha": "e433e17d24408425c660e66d97514fb1e6954e49739a8489f62af9872f325a63",
+      "ledger_sha": "c4986398f45b1512c48cbe8ea2c2f2f98f3b394a7469ce7b17bcbf4c9f46d9f6"
+    },
+    {
+      "scenario": 5,
+      "net": -20.31,
+      "trades": 22,
+      "dd": 6.955678401706915,
+      "overruns": 1,
+      "errors": [],
+      "monthly": {
+        "2026-08": "7.080",
+        "2026-09": "0.260",
+        "2026-10": "-26.340",
+        "2026-11": "-1.310"
+      },
+      "summary_sha": "a488b3b4aa5fde97212dd842ab950730ce9bbf4a8fc596b8a9d207150783dfbd",
+      "ledger_sha": "9bc06cf959d688e7e86cc7abd32dd6a02994cf182e8ebe07d7c82953844ddea3"
+    },
+    {
+      "scenario": 6,
+      "net": -43.62,
+      "trades": 16,
+      "dd": 9.508,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-13.710",
+        "2026-09": "-8.850",
+        "2026-10": "-24.980",
+        "2026-11": "3.920"
+      },
+      "summary_sha": "202b596123d25b91f9ab80ef846a6dd5eb86d7f782b5e5689c6ea8ac99246003",
+      "ledger_sha": "ab31df54c7517ff091ddc27d7b4a253128a1ef58b7a67e451172709b0da75840"
+    },
+    {
+      "scenario": 7,
+      "net": -12.56,
+      "trades": 18,
+      "dd": 5.017188881249386,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "0.580",
+        "2026-09": "0.260",
+        "2026-10": "-17.330",
+        "2026-11": "3.930"
+      },
+      "summary_sha": "44284dc35e672bbec179add2b456172d2c80e8223104fe5f83bfeca1362f10c5",
+      "ledger_sha": "5784b17a88b1c68db9c9fee99b93ef1b09b21fa5c43947c2da1d5d8358385689"
+    },
+    {
+      "scenario": 8,
+      "net": 17.02,
+      "trades": 14,
+      "dd": 3.592218137254902,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "17.270",
+        "2026-09": "-9.530",
+        "2026-10": "5.090",
+        "2026-11": "4.190"
+      },
+      "summary_sha": "f78e207275ef77d82ffb87064312dd9c7c14c2cf86ae796e4edcfe420e9f1ba8",
+      "ledger_sha": "7042a80380bad5155899ecf17661ef2a0c74d7274641e6542144b8d3c86db4be"
+    },
+    {
+      "scenario": 9,
+      "net": 39.75,
+      "trades": 21,
+      "dd": 3.4810012605798666,
+      "overruns": 1,
+      "errors": [],
+      "monthly": {
+        "2026-08": "40.530",
+        "2026-09": "5.160",
+        "2026-10": "5.100",
+        "2026-11": "-11.040"
+      },
+      "summary_sha": "6af39d0885dd70c6171eba1f0a1b82997eec12f9cb9fb70ca7c7a58a7ced24b5",
+      "ledger_sha": "8d163f8119ffec54bae7e9e0a8a57883ad9ebbeb2d1ceb4c7958adbb48b24c5a"
+    },
+    {
+      "scenario": 10,
+      "net": 30.34,
+      "trades": 14,
+      "dd": 2.6756797469307827,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "8.540",
+        "2026-09": "4.700",
+        "2026-10": "13.630",
+        "2026-11": "3.470"
+      },
+      "summary_sha": "1282b7d56a16601696afecb7a9b985d3ad44dd3ed945cff0177d598240a3a95d",
+      "ledger_sha": "f817040fae3b8188301e83cae3bf5ba827c1b360f88f6e36136aeee7d5f098cd"
+    },
+    {
+      "scenario": 11,
+      "net": -22.66,
+      "trades": 26,
+      "dd": 8.423980815347722,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "17.090",
+        "2026-09": "-9.320",
+        "2026-10": "-21.150",
+        "2026-11": "-9.280"
+      },
+      "summary_sha": "163f324acba55947e74f6797f24c7251bdd036f74ecb248bd8552964e3e772e2",
+      "ledger_sha": "70286f798759edfecdf6b47756c718c98fb99aac5835110f9dd5f1c20a092467"
+    }
+  ],
+  "completed": 12,
+  "all_rows": 263,
+  "errors": 0,
+  "historical_offset_verified": false,
+  "commission_verified": false,
+  "screen_only": true,
+  "control_equal": true
+}
