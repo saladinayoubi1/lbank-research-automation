@@ -1,0 +1,47 @@
+{
+  "candidate": "BR_XAUUSD_M5_FILTER3_V1",
+  "status": "FROZEN_PENDING_QA",
+  "source_commit": "c59d4d0c5851e0108ad6a8b44c53d34415180d75",
+  "source": "research/mt5/BollingerReentryImprovement.mq5",
+  "scenario": 3,
+  "parameters": {
+    "symbol": "XAUUSD",
+    "timeframe": "M5",
+    "initial_usd": 500,
+    "risk_fraction": 0.01,
+    "rr": 2,
+    "stop_tr_sma_factor": 1.5,
+    "reentry_z": 2,
+    "trail_after_r": 1,
+    "reserve_usd_per_oz": 0.25,
+    "filter": "opposing directional efficiency <= 0.65 over 10 closed-bar changes",
+    "assumed_fee_usd_per_oz": 0.07,
+    "assumed_slip": 0.01
+  },
+  "historical_screen": {
+    "from": "2026-08-01",
+    "to_exclusive": "2026-11-28",
+    "net_usd": 72.24,
+    "trades": 47,
+    "wins": 18,
+    "losses": 29,
+    "realized_dd_pct": 2.37201263484117,
+    "pf": 1.9714900484131253,
+    "risk_overruns": 0,
+    "admitted_days": 84,
+    "rejected_days": 1,
+    "independent_audit": false
+  },
+  "deployment": {
+    "broker_orders": false,
+    "live": false,
+    "forward_active": false,
+    "requires": [
+      "verify complete ledger",
+      "forward implementation matching filter, reserve, trailing and stopout",
+      "native tests and independent QA",
+      "fresh demo tick time mapping"
+    ]
+  },
+  "optimization": "deferred until other strategies assessed"
+}
