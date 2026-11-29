@@ -2,7 +2,7 @@
 // Native MT5 forward research shadow ledger. No broker orders, no Python or external runtime.
 // Separate from historical tester. Never erase observed fills after a data fault.
 #property strict
-#property version "1.10"
+#property version "1.11"
 #property description "XAUUSD M5 forward virtual research; demo feed only; no broker orders"
 
 input int ServerUtcOffsetMinutes=9999;  // Explicit verified fixed UTC offset; UTC custom ticks = 0
@@ -98,7 +98,7 @@ int Signal(const int i) {
    return 0;
 }
 bool TrendAllowed(const int i,const int s) {
-   if(i<10||i>=BAR_COUNT)return false;
+   if(i<24||i>=BAR_COUNT)return false;
    double travel=0;
    for(int h=i-9;h<=i;h++)travel+=MathAbs(bars[h].close-bars[h-1].close);
    double drift=s*(bars[i].close-bars[i-10].close);
@@ -173,7 +173,7 @@ void OpenPending(const long ms,const double bid,const double ask) {
    double p=P(pending_side>0?ask+SLIP:bid-SLIP);
    if(q<1 || p<=0 || q*p*MARGIN_FRACTION>day_cash) {pending_side=0;day_rejects++;return;}
    side=pending_side;pending_side=0;units=q;entry=p;entry_ms=ms;
-   stop=P(entry-side*distance);original_stop=stop;best_mark=entry;target=NormalizeDouble(entry+side*2.0*distance,2);
+   stop=P(entry-side*distance);original_stop=stop;best_mark=entry;target=NormalizeDouble((side>0?MathCeil((entry+side*2.0*distance)*100.0-1e-7):MathFloor((entry+side*2.0*distance)*100.0+1e-7))/100.0,2);
    planned=units*(distance+SLIP+FEE_PER_UNIT+RESERVE);
    if(stop<=0||target<=0||planned>day_cash*RISK+1e-7) {Invalidate("ENTRY_ARITHMETIC");return;}
    if(forward_mode && !Record("OPEN",ms,"signal="+IntegerToString(signal_ms)+"|observed="+IntegerToString(observed_ms)+"|planned="+DoubleToString(planned,6))) {
@@ -273,10 +273,10 @@ bool RunSelfTests() {
    for(int j=0;j<BAR_COUNT;j++){bars[j].hi=101;bars[j].lo=99;bars[j].close=100;}
    ok=Check(MathAbs(StopDistance(20)-3.0)<1e-8,"sma_true_range")&&ok;
    ok=Check(SizeUnits(500,4.67)==1 && SizeUnits(500,4.68)==0,"risk_lot_floor")&&ok;
-   for(int j=0;j<=20;j++)bars[j].close=100+j;
-   ok=Check(TrendAllowed(20,1)&&!TrendAllowed(20,-1),"filter3_direction")&&ok;
-   for(int j=0;j<=20;j++)bars[j].close=100+(j%2);
-   ok=Check(TrendAllowed(20,1)&&TrendAllowed(20,-1),"filter3_chop")&&ok;
+   for(int j=0;j<=24;j++)bars[j].close=100+j;
+   ok=Check(!TrendAllowed(23,1)&&TrendAllowed(24,1)&&!TrendAllowed(24,-1),"filter3_warmup_and_direction")&&ok;
+   for(int j=0;j<=24;j++)bars[j].close=100+(j%2);
+   ok=Check(TrendAllowed(24,1)&&TrendAllowed(24,-1),"filter3_chop")&&ok;
    long day=(long)DAY_MS*20000;
    ResetDay(day);pending_side=1;distance=2;observed_ms=day+START_MS;signal_ms=observed_ms;
    OpenPending(observed_ms,4000,4000.1);
