@@ -197,7 +197,7 @@ bool RunSelfTests() {
    for(int j=0;j<BAR_COUNT;j++){bars[j].hi=101;bars[j].lo=99;bars[j].close=100;}
    ok=Check(MathAbs(StopDistance(20)-3.0)<1e-8,"sma_true_range")&&ok;
    ok=Check(SizeUnits(500,4.86)==1 && SizeUnits(500,5.0)==0,"risk_lot_floor")&&ok;
-   long day=DAY_MS*20000;
+   long day=(long)DAY_MS*20000;
    ResetDay(day);pending_side=1;distance=2;observed_ms=day+START_MS;signal_ms=observed_ms;
    OpenPending(observed_ms,4000,4000.1);
    ok=Check(side==0,"no_same_timestamp_entry")&&ok;
@@ -213,6 +213,17 @@ bool RunSelfTests() {
    ok=Check(side==0&&ArraySize(day_trades)==1&&day_trades[0].reason=="STOP","short_ask_stop")&&ok;
    ResetDay(day);Feed(day+START_MS,4000,4000.1);Feed(day+START_MS+60001,4000,4000.1);
    ok=Check(bad_day,"gap_rejected")&&ok;
+   CommitDay();
+   ok=Check(rejected_days==1 && cash==START_CASH,"invalid_day_rollback")&&ok;
+   for(long t=day+DAY_MS+START_MS;t<day+DAY_MS+END_MS;t+=30000)Feed(t,4000,4000.1);
+   Feed(day+DAY_MS+END_MS,4000,4000.1);
+   ok=Check(admitted==1 && trades==0 && cash==START_CASH,"full_constant_session")&&ok;
+   ResetDay(day+2*DAY_MS);pending_side=1;distance=2;observed_ms=active_day+START_MS;signal_ms=observed_ms;
+   OpenPending(observed_ms+1,4000,4003);
+   ok=Check(side==0&&ArraySize(day_trades)==1&&day_trades[0].reason=="ENTRY_STOP","immediate_spread_stop")&&ok;
+   ResetDay(day+3*DAY_MS);pending_side=1;distance=2;observed_ms=active_day+START_MS;signal_ms=observed_ms;
+   OpenPending(observed_ms+1,4000,4000.1);Protect(active_day+FLAT_MS,4000,4000.1);
+   ok=Check(side==0&&ArraySize(day_trades)==1&&day_trades[0].reason=="SESSION_FLAT","session_flat")&&ok;
    active_day=-1;side=0;pending_side=0;ArrayResize(day_trades,0);quote_count=0;
    return ok;
 }
