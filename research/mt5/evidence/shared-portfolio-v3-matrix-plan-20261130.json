@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-30",
+  "v2": {
+    "all_six_complete": true,
+    "scenarios": [
+      {
+        "id": 0,
+        "net": 164.36,
+        "dd": 4.095933102340401,
+        "trades": 80,
+        "overruns": 0
+      },
+      {
+        "id": 1,
+        "net": 164.36,
+        "dd": 4.095933102340401,
+        "trades": 80,
+        "overruns": 0
+      },
+      {
+        "id": 2,
+        "net": 39.03,
+        "dd": 5.123396444745904,
+        "trades": 29,
+        "overruns": 0
+      },
+      {
+        "id": 3,
+        "net": 20.12,
+        "dd": 6.9448818897636455,
+        "trades": 32,
+        "overruns": 2
+      },
+      {
+        "id": 4,
+        "net": 19.54,
+        "dd": 5.173845971282937,
+        "trades": 22,
+        "overruns": 0
+      },
+      {
+        "id": 5,
+        "net": 20.12,
+        "dd": 6.9448818897636455,
+        "trades": 32,
+        "overruns": 2
+      }
+    ],
+    "overruns": [
+      {
+        "strategy": "DONCHIAN",
+        "planned": 4.65,
+        "loss": 4.74,
+        "stop": 4352.75,
+        "fill": 4352.39
+      },
+      {
+        "strategy": "BOLLINGER",
+        "planned": 3.52,
+        "loss": 3.53,
+        "stop": 4178.5,
+        "fill": 4178.22
+      }
+    ]
+  },
+  "v3": {
+    "source_commit": "0dc574defd936ac0a56eddc40c575361aaf7a96c",
+    "binary_sha256": "281443f8f075a4d42c53392da0b912717ea0ed59cb13a23666332667d5acf6da",
+    "compile_errors": 0,
+    "compile_warnings": 0,
+    "scenarios": [
+      {
+        "id": 0,
+        "reserve": 0.35,
+        "stress": false
+      },
+      {
+        "id": 1,
+        "reserve": 0.35,
+        "stress": true
+      },
+      {
+        "id": 2,
+        "reserve": 0.4,
+        "stress": false
+      },
+      {
+        "id": 3,
+        "reserve": 0.4,
+        "stress": true
+      },
+      {
+        "id": 4,
+        "reserve": "max(0.25,2*entry spread)",
+        "stress": false
+      },
+      {
+        "id": 5,
+        "reserve": "max(0.25,2*entry spread)",
+        "stress": true
+      }
+    ],
+    "training": "2026-08-01 to 2026-11-28 (same data as V2)",
+    "selection_rule": "Both paired runs must have no overrun, no admission violation, no unresolved exposure and positive net; among passing pairs prefer largest normal net, report stress net and DD; no guarantee of stop execution.",
+    "holdout": "July consumed, no use for tuning or independent qualification; require fresh unseen period after candidate freeze",
+    "queue": "MQDEMO_SHARED_V3_R1",
+    "queue_pid": 6668,
+    "selftest_expected": 16,
+    "stage": "START_ACKNOWLEDGED"
+  },
+  "activation_allowed": false
+}
