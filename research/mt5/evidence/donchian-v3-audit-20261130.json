@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "signals": 204,
+      "size_rejects": 176,
+      "margin_rejects": 0,
+      "busy": 14,
+      "scenario": 0,
+      "net": 30.34,
+      "trades": 14,
+      "dd": 2.6756797469307827,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "8.540",
+        "2026-09": "4.700",
+        "2026-10": "13.630",
+        "2026-11": "3.470"
+      },
+      "summary_sha": "5f10987caee34f114f7a640b351126d8b31e5ad11cd17d7b492d4a98278b6397",
+      "ledger_sha": "f817040fae3b8188301e83cae3bf5ba827c1b360f88f6e36136aeee7d5f098cd"
+    },
+    {
+      "signals": 206,
+      "size_rejects": 183,
+      "margin_rejects": 0,
+      "busy": 11,
+      "scenario": 1,
+      "net": 12.78,
+      "trades": 12,
+      "dd": 2.651054045176125,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "4.620",
+        "2026-09": "4.700",
+        "2026-10": "-0.540",
+        "2026-11": "4.000"
+      },
+      "summary_sha": "c2c9bc912493a15d0b3dd270f7e5c8f1332fce7e1e426d55176e83ee626cc2da",
+      "ledger_sha": "18403e232ed6dd48e9de172d2fd40e155e3b79aa5a0fecc3a1fe65f27e8f7119"
+    },
+    {
+      "signals": 206,
+      "size_rejects": 178,
+      "margin_rejects": 0,
+      "busy": 14,
+      "scenario": 2,
+      "net": 30.34,
+      "trades": 14,
+      "dd": 2.6756797469307827,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "8.540",
+        "2026-09": "4.700",
+        "2026-10": "13.630",
+        "2026-11": "3.470"
+      },
+      "summary_sha": "def64f5f67537456c58b4ead06419f05aa3a76391fe454c33ce1a6836095d2b1",
+      "ledger_sha": "39e796db706ffa71ae7aa47fbe66920aae1b08cff42ba9858ee30ba53fb4dee0"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 184,
+      "margin_rejects": 0,
+      "busy": 10,
+      "scenario": 3,
+      "net": 21.1,
+      "trades": 10,
+      "dd": 1.7870839085749348,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "8.840",
+        "2026-09": "4.540",
+        "2026-10": "3.880",
+        "2026-11": "3.840"
+      },
+      "summary_sha": "6d0bae6fa14834ba7d902ffc085690b177765e5f42f9480ffe18924defec9ae9",
+      "ledger_sha": "83f4b4c9572dba6b17603e3f158a57e2970864aade69887dad15401ad7c9a9d3"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 185,
+      "margin_rejects": 0,
+      "busy": 8,
+      "scenario": 4,
+      "net": 6.19,
+      "trades": 11,
+      "dd": 1.8047418707977825,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "0.100",
+        "2026-09": "2.420",
+        "2026-10": "1.930",
+        "2026-11": "1.740"
+      },
+      "summary_sha": "15657ca7cb31d3d43e135de9985afae2b5b53d503c23fb4f82d1f5f36a8dd2d6",
+      "ledger_sha": "567272987f4b490e63e4596c9cdb73f9265b2136789c16a982c40c5cf0007afe"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 168,
+      "margin_rejects": 0,
+      "busy": 21,
+      "scenario": 5,
+      "net": 58.09,
+      "trades": 15,
+      "dd": 2.564195102585849,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "13.100",
+        "2026-09": "11.430",
+        "2026-10": "25.430",
+        "2026-11": "8.130"
+      },
+      "summary_sha": "e1a744584cab18af4a0b0bcaca7a9208487fb6f99d33da65bab178008e1ab4b1",
+      "ledger_sha": "52a647dc80d026c4efc2067a04d0c7460c50ee9e44a24802a1d6009d72820d14"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 165,
+      "margin_rejects": 0,
+      "busy": 24,
+      "scenario": 6,
+      "net": 38.33,
+      "trades": 15,
+      "dd": 2.5928291214305266,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "17.650",
+        "2026-09": "13.730",
+        "2026-10": "12.460",
+        "2026-11": "-5.510"
+      },
+      "summary_sha": "f9d51e43ac77ca48b907235358ead7dd2b5e172f8bd603f65f486cb2d3a05402",
+      "ledger_sha": "5d2919e41c76c57360e5e73b3493186b380cd2eb612866ae04e2b02e61bb5671"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 173,
+      "margin_rejects": 0,
+      "busy": 18,
+      "scenario": 7,
+      "net": 11.65,
+      "trades": 13,
+      "dd": 2.790971615305696,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "13.430",
+        "2026-09": "4.700",
+        "2026-10": "3.650",
+        "2026-11": "-10.130"
+      },
+      "summary_sha": "8b810167d214f25a230562d79e1ed03eddc3d27480736d34300338888efaef17",
+      "ledger_sha": "966f99a9aee68dc90a1e3ae4d972369d61c738ca3366398ebe5506d19245905c"
+    },
+    {
+      "signals": 264,
+      "size_rejects": 241,
+      "margin_rejects": 0,
+      "busy": 11,
+      "scenario": 8,
+      "net": 12.78,
+      "trades": 12,
+      "dd": 2.651054045176125,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "4.620",
+        "2026-09": "4.700",
+        "2026-10": "-0.540",
+        "2026-11": "4.000"
+      },
+      "summary_sha": "cfb2b35e1d6c65f493fad149c3812271b840455800278a5a9e624370f8f65e23",
+      "ledger_sha": "25869295c79df07df1b98a44c406187dfc48c86fa530511b9a05da4a4cb21fc5"
+    },
+    {
+      "signals": 366,
+      "size_rejects": 335,
+      "margin_rejects": 0,
+      "busy": 15,
+      "scenario": 9,
+      "net": -4.63,
+      "trades": 16,
+      "dd": 4.203483722472546,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-0.240",
+        "2026-09": "4.700",
+        "2026-10": "-13.340",
+        "2026-11": "4.250"
+      },
+      "summary_sha": "d3a62990faa9a52b81693ff6501f351959da29473cc8813019c6e1a296510029",
+      "ledger_sha": "ab46801c6647dd4b1f8a71e83645a2f28685e6f185bf5f48929575cf8474b768"
+    },
+    {
+      "signals": 236,
+      "size_rejects": 222,
+      "margin_rejects": 0,
+      "busy": 8,
+      "scenario": 10,
+      "net": -12.99,
+      "trades": 6,
+      "dd": 4.212969336978542,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-0.250",
+        "2026-09": "-4.410",
+        "2026-10": "-8.330"
+      },
+      "summary_sha": "60a5c1e32ad4e2183039365d551de454c066667d29650ec3f0e6fde456d802f8",
+      "ledger_sha": "516baf0021fb5a88c968f5e5b6fa618a29e4d08fc8ffb43e1864b15479946f2a"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 192,
+      "margin_rejects": 0,
+      "busy": 6,
+      "scenario": 11,
+      "net": -13.52,
+      "trades": 6,
+      "dd": 3.504,
+      "overruns": 0,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-13.410",
+        "2026-09": "-4.110",
+        "2026-10": "4.000"
+      },
+      "summary_sha": "f3f4fdee0ca1f8b4f4efca9b9993d08eab54d18f0684b34f8ad9912d8bc41a40",
+      "ledger_sha": "48ffd8e2ba2ce2dd6ed7bff7d2d8692dc112af9ed4f3f71bdc60e0cfeb1dbee6"
+    },
+    {
+      "signals": 446,
+      "size_rejects": 402,
+      "margin_rejects": 0,
+      "busy": 22,
+      "scenario": 12,
+      "net": -20.31,
+      "trades": 22,
+      "dd": 6.955678401706915,
+      "overruns": 1,
+      "errors": [],
+      "monthly": {
+        "2026-08": "7.080",
+        "2026-09": "0.260",
+        "2026-10": "-26.340",
+        "2026-11": "-1.310"
+      },
+      "summary_sha": "6d93fb46feb2a36e616ae5e04adce1770fe8a9c7f4cfa8dcd398069504ce4b9b",
+      "ledger_sha": "9bc06cf959d688e7e86cc7abd32dd6a02994cf182e8ebe07d7c82953844ddea3"
+    },
+    {
+      "signals": 204,
+      "size_rejects": 155,
+      "margin_rejects": 0,
+      "busy": 21,
+      "scenario": 13,
+      "net": 15.8,
+      "trades": 28,
+      "dd": 2.8056738697198234,
+      "overruns": 1,
+      "errors": [],
+      "monthly": {
+        "2026-08": "-2.540",
+        "2026-09": "5.170",
+        "2026-10": "5.790",
+        "2026-11": "7.380"
+      },
+      "summary_sha": "1c76a16c3b5e04342414076de114f9585e8b692d164d1cd16abee42fe8ce1176",
+      "ledger_sha": "734fd459211fbec1e9e18c874a55461a464f8f38c01d23f2dbaa6464c5536236"
+    }
+  ],
+  "completed": 14,
+  "all_rows": 194,
+  "errors": 0,
+  "historical_offset_verified": false,
+  "commission_verified": false,
+  "screen_only": true,
+  "control_equal": true,
+  "qualified": false
+}
