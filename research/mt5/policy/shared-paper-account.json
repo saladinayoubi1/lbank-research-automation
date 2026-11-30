@@ -34,7 +34,8 @@
     "prevent_duplicate_allocations": true,
     "portfolio_backtest_required": true
   },
-  "implementation_status": "HISTORICAL_SHARED_ENGINE_SELFTEST_PASS_COMBINED_PENDING_FORWARD_LOCKED",
+  "implementation_status": "HISTORICAL_SHARED_COMBINED_AUDITED_FORWARD_LOCKED",
   "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation.",
-  "implementation_evidence": "research/mt5/evidence/shared-portfolio-v1-selftest-20261130.json"
+  "implementation_evidence": "research/mt5/evidence/shared-portfolio-v1-selftest-20261130.json",
+  "combined_evidence": "research/mt5/evidence/shared-portfolio-v1-combined-audit-20261130.json"
 }
