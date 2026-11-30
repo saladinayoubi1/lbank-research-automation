@@ -17,7 +17,7 @@
     "preserve_existing_journals": true
   },
   "risk": {
-    "status": "USER_ACCEPTED_POLICY_PENDING_IMPLEMENTATION",
+    "status": "USER_ACCEPTED_IMPLEMENTED_IN_HISTORICAL_TESTER",
     "per_trade_fraction": 0.01,
     "aggregate_open_risk_fraction": 0.02,
     "daily_loss_limit_fraction": 0.03,
@@ -34,6 +34,7 @@
     "prevent_duplicate_allocations": true,
     "portfolio_backtest_required": true
   },
-  "implementation_status": "POLICY_REGISTERED_RUNTIME_NOT_IMPLEMENTED",
-  "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation."
+  "implementation_status": "HISTORICAL_SHARED_ENGINE_SELFTEST_PASS_COMBINED_PENDING_FORWARD_LOCKED",
+  "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation.",
+  "implementation_evidence": "research/mt5/evidence/shared-portfolio-v1-selftest-20261130.json"
 }
