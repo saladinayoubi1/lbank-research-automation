@@ -1,0 +1,64 @@
+{
+  "candidate": "DONCHIAN_XAUUSD_M5_LONG_CONFIRM_RR25",
+  "scope": "HISTORICAL_VIRTUAL_ONLY",
+  "status": "FROZEN_PENDING_QUALIFICATION",
+  "source_commit": "cc45ce62c944b0ab304d59b21d3f709344cc0211",
+  "binary_sha256": "b43cf0c1fd0ec2528ef4fb112b8adf7488ab2e317c1dc8af8b51c931e1037b90",
+  "prior_evidence_commit": "ab6206f2af05ad6caef2453c09bb7e947cb55707",
+  "candidate_prior": {
+    "net_usd": 58.09,
+    "realized_dd_pct": 2.564195102585849,
+    "trades": 15,
+    "risk_overruns": 0
+  },
+  "params": {
+    "symbol": "XAUUSD",
+    "period": "M5",
+    "capital_usd": 500,
+    "risk": 0.01,
+    "lookback": 40,
+    "direction": "long_only",
+    "confirm_second": true,
+    "rr": 2.5,
+    "stop_sma_tr14_multiplier": 1.5,
+    "trail": 0,
+    "reserve_per_oz": 0.25,
+    "slip": 0.01,
+    "fee_per_oz": 0.07
+  },
+  "pre_registered_cases": [
+    "transition hypothesis control",
+    "fixed UTC+2",
+    "fixed UTC+3",
+    "double fee and slippage",
+    "double cost plus fixed UTC+2",
+    "reserve .35",
+    "maximum spread .35",
+    "RR2 reference"
+  ],
+  "periods": [
+    {
+      "from": "2026-08-01",
+      "to_exclusive": "2026-11-28",
+      "role": "development replay and sensitivity",
+      "min_admitted_days": 80
+    },
+    {
+      "from": "2026-06-01",
+      "to_exclusive": "2026-08-01",
+      "role": "nonoverlap historical holdout for this candidate, not an untouched global dataset",
+      "min_admitted_days": 35
+    }
+  ],
+  "acceptance": [
+    "exact historical control ledger hash",
+    "native selftests and complete real-tick mode evidence",
+    "arithmetic audit with no errors",
+    "evaluate positive candidate returns across periods and stress cases; no risk overrun for candidate",
+    "verify actual historical UTC mapping and commissions separately",
+    "independent QA before any paper promotion; no automatic promotion"
+  ],
+  "no_live_orders": true,
+  "no_broker_demo_orders": true,
+  "automation_disabled": true
+}
