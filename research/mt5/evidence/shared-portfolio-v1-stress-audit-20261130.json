@@ -1,0 +1,42 @@
+{
+  "tag": "MQDEMO_SHARED_AUGNOV26_V1_STRESS",
+  "scenario": 3,
+  "net": 20.12,
+  "ending": 520.12,
+  "marked_dd_pct": 6.9448818897636455,
+  "events": 65,
+  "trades": 32,
+  "arithmetic_errors": 0,
+  "open_positions": 0,
+  "admission_violations": 0,
+  "monthly": {
+    "2026-08": -14.78,
+    "2026-09": -4.2,
+    "2026-10": 11.95,
+    "2026-11": 27.15
+  },
+  "strategy_net": {
+    "DONCHIAN": -9.97,
+    "BOLLINGER": 30.09
+  },
+  "risk_overruns": [
+    {
+      "strategy": "DONCHIAN",
+      "seq": 10,
+      "planned": 4.65,
+      "loss": 4.74,
+      "excess": 0.09,
+      "reason": "STOP"
+    },
+    {
+      "strategy": "BOLLINGER",
+      "seq": 27,
+      "planned": 3.52,
+      "loss": 3.53,
+      "excess": 0.01,
+      "reason": "STOP"
+    }
+  ],
+  "status": "FAIL_ZERO_OVERRUN_GATE",
+  "activation_allowed": false
+}
