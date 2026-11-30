@@ -1,0 +1,32 @@
+{
+  "tag": "MQDEMO_SHARED_JUL26_V1_OOS",
+  "source_commit": "f68f77f6886e9b9192a9d868ce8e22c06e77f0f5",
+  "period": [
+    "2026-07-06",
+    "2026-08-01"
+  ],
+  "initial": 500,
+  "ending": 494.72,
+  "net": -5.28,
+  "marked_dd_pct": 4.2575059790880205,
+  "trades": 10,
+  "wins": 2,
+  "donchian_trades": 0,
+  "bollinger_trades": 10,
+  "events": 21,
+  "ledger_errors": 0,
+  "overruns": 0,
+  "open": 0,
+  "ticks": 11481611,
+  "real_tick_start": "2026-07-06",
+  "days": 20,
+  "skips": [
+    {
+      "utc": "2026-07-24T13:02:54.342Z",
+      "why": "TICK_GAP"
+    }
+  ],
+  "status": "FAIL_POSITIVE_HOLDOUT_GATE",
+  "activation_allowed": false,
+  "rule": "July holdout now consumed. Do not select or tune using its returns. New version requires fresh independent period."
+}
