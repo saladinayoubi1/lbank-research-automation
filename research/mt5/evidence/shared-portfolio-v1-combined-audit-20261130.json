@@ -1,0 +1,56 @@
+{
+  "tag": "MQDEMO_SHARED_AUGNOV26_V1",
+  "source_commit": "f68f77f6886e9b9192a9d868ce8e22c06e77f0f5",
+  "status": "HISTORICAL_PASS_PENDING_INDEPENDENT_QA",
+  "initial_usd": 500,
+  "ending_usd": 664.36,
+  "net_usd": 164.36,
+  "marked_dd_pct": 4.095933102340401,
+  "strategies": {
+    "DONCHIAN": {
+      "closed": 15,
+      "net": 77.57,
+      "wins": 9
+    },
+    "BOLLINGER": {
+      "closed": 65,
+      "net": 86.79,
+      "wins": 24
+    }
+  },
+  "monthly": {
+    "2026-08": 7.93,
+    "2026-09": 15.8,
+    "2026-10": 51.67,
+    "2026-11": 88.96
+  },
+  "native": {
+    "completed": true,
+    "model": 4,
+    "real_tick_start": "2026-08-03",
+    "last_history": "2026-11-27",
+    "ticks": 39168795,
+    "days": 85,
+    "skips": 1,
+    "OnTester": 164.36
+  },
+  "audit": {
+    "events": 161,
+    "closed": 80,
+    "arithmetic_errors": 0,
+    "open_positions": 0,
+    "admission_max_portfolio_risk_pct": 1.9742421862729689,
+    "admission_max_trade_risk_pct": 0.9994612569432842,
+    "realized_overruns": 0,
+    "daily_halts": 0,
+    "weekly_halts": 0,
+    "dd_halts": 0
+  },
+  "limitations": [
+    "Same historical selection period, not independent holdout.",
+    "Clock and fee assumptions unverified; combined stress and tie-break sensitivity pending.",
+    "Ledger is virtual, native account balance unchanged.",
+    "Audit checks admission and realized fills, not proof of continuous risk ceiling or forward restart safety."
+  ],
+  "activation_allowed": false
+}
