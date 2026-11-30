@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "account_id": "NEXUS_SHARED_PAPER_USD",
+  "mode": "virtual_paper_only",
+  "initial_equity_usd": 500,
+  "capital_scope": "portfolio",
+  "per_strategy_initial_equity_usd": null,
+  "broker_orders_allowed": false,
+  "activation_requires_independent_qa": true,
+  "accounting": {
+    "single_cash_balance": true,
+    "single_equity": true,
+    "shared_margin": true,
+    "atomic_risk_reservation": true,
+    "per_strategy_attribution": true,
+    "portfolio_journal": true,
+    "preserve_existing_journals": true
+  },
+  "risk": {
+    "aggregate_open_risk_fraction_proposed": 0.01,
+    "status": "pending confirmation and implementation",
+    "denominator": "current shared equity"
+  },
+  "admission": {
+    "approved_strategies_only": true,
+    "standalone_500_backtests_are_research_only": true,
+    "prevent_duplicate_allocations": true
+  },
+  "implementation_status": "POLICY_REGISTERED_RUNTIME_NOT_IMPLEMENTED",
+  "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation."
+}
