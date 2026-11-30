@@ -17,14 +17,22 @@
     "preserve_existing_journals": true
   },
   "risk": {
-    "aggregate_open_risk_fraction_proposed": 0.01,
-    "status": "pending confirmation and implementation",
-    "denominator": "current shared equity"
+    "status": "USER_ACCEPTED_POLICY_PENDING_IMPLEMENTATION",
+    "per_trade_fraction": 0.01,
+    "aggregate_open_risk_fraction": 0.02,
+    "daily_loss_limit_fraction": 0.03,
+    "weekly_loss_limit_fraction": 0.06,
+    "peak_drawdown_halt_fraction": 0.1,
+    "denominator": "current shared equity; loss limits use respective period starting equity; drawdown from peak",
+    "martingale_allowed": false,
+    "correlated_positions_counted_together": true,
+    "sizing": "stop distance plus modeled costs and reserve, shared equity and margin"
   },
   "admission": {
     "approved_strategies_only": true,
     "standalone_500_backtests_are_research_only": true,
-    "prevent_duplicate_allocations": true
+    "prevent_duplicate_allocations": true,
+    "portfolio_backtest_required": true
   },
   "implementation_status": "POLICY_REGISTERED_RUNTIME_NOT_IMPLEMENTED",
   "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation."
