@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "f68f77f6886e9b9192a9d868ce8e22c06e77f0f5",
+  "source_blob": "80648dc9084089e910a73ad2f3a3d432c9a96c19",
+  "binary_sha256": "737ee9e03bc8935534707b8b004fb760fd898c178d9ccdd9c1aa930e227b9892",
+  "compile": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "selftest": {
+    "checks": 13,
+    "result": "PASS",
+    "marker": "SHARED_SELFTEST_RESULT PASS",
+    "tag": "MQDEMO_SHARED_V1_SELFTEST"
+  },
+  "combined": {
+    "tag": "MQDEMO_SHARED_AUGNOV26_V1",
+    "pid": 11832,
+    "scenario": 0,
+    "period": [
+      "2026-08-01",
+      "2026-11-28"
+    ],
+    "initial_usd": 500,
+    "state": "LAUNCH_ACKNOWLEDGED_RESULTS_PENDING"
+  },
+  "policy": "research/mt5/policy/shared-paper-account.json",
+  "scope": "HISTORICAL_ONLY",
+  "activation_allowed": false,
+  "limitations": [
+    "Both strategies remain QA candidates; no forward execution.",
+    "Fixed deterministic same-tick priority Donchian then Bollinger, exits before entries; test order sensitivity.",
+    "Conservative full modeled costs in marked equity; initial risk reserved throughout position.",
+    "Daily and weekly loss gates flatten at observed executable quote; gap can exceed limits.",
+    "Clock and costs are unverified hypotheses; missing data with open exposure halts, closed trades preserved.",
+    "Native tester uses real-tick mode; verify actual coverage, ledger, limits, and restart/reconciliation before any forward release."
+  ]
+}
