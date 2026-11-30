@@ -1,0 +1,47 @@
+{
+  "id": "BR_XAUUSD_M5_DONCHIAN_REFERENCE_V1",
+  "date": "2026-11-30",
+  "status": "FROZEN_PENDING_QA",
+  "user_requested_demo": true,
+  "activation_allowed": false,
+  "execution_scope": "paper simulation only; no broker orders",
+  "source": {
+    "commit": "cc45ce62c944b0ab304d59b21d3f709344cc0211",
+    "path": "research/mt5/DonchianBreakoutQualification.mq5",
+    "scenario": 0,
+    "backtest_only": true
+  },
+  "parameters": {
+    "symbol": "XAUUSD",
+    "timeframe": "M5",
+    "initial_usd": 500,
+    "risk_fraction": 0.01,
+    "lookback": 40,
+    "long_only": true,
+    "second_close_confirmation": true,
+    "atr_multiplier": 1.5,
+    "reward_risk": 2.5,
+    "reserve_per_oz": 0.25,
+    "trail": 0,
+    "clock": "unverified transition assumption"
+  },
+  "evidence": {
+    "audit": "research/mt5/evidence/donchian-v4-qualification-audit-20261130.json",
+    "net_usd": 58.09,
+    "realized_drawdown_pct": 2.564195102585849,
+    "trades": 15,
+    "profit_factor": 2.7191476768274643,
+    "overruns": 0,
+    "ledger_sha256": "52a647dc80d026c4efc2067a04d0c7460c50ee9e44a24802a1d6009d72820d14",
+    "combined_stress_net_usd": -21.05
+  },
+  "blocking_gates": [
+    "combined clock/cost stress failed",
+    "independent QA incomplete",
+    "historical offset and commission unverified",
+    "independent holdout unavailable",
+    "causal gap handling requires verification",
+    "forward paper adapter not qualified"
+  ],
+  "notes": "User selected reference, not sizing scenario 10. Candidate registration is not activation or deployment. Preserve existing strategy and demo journals."
+}
