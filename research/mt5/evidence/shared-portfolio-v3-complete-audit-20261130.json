@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "0dc574defd936ac0a56eddc40c575361aaf7a96c",
+  "binary_sha256": "281443f8f075a4d42c53392da0b912717ea0ed59cb13a23666332667d5acf6da",
+  "queue": "MQDEMO_SHARED_V3_R1",
+  "queue_complete": true,
+  "native_selftests_passed": 16,
+  "ledger_audit": {
+    "method": "Read all six native CSVs; verify sequential IDs, cash, fee-adjusted fills, position pairing, risk admission, realized loss vs reserved and attribution",
+    "trades": 162,
+    "errors": 0,
+    "overruns": 0,
+    "open_positions": 0,
+    "scenarios": [
+      {
+        "id": 0,
+        "net": 33.68,
+        "dd": 3.2386981897320664,
+        "trades": 43,
+        "don": 10.05,
+        "boll": 23.63,
+        "max_loss_fraction": 0.00956247354446453
+      },
+      {
+        "id": 1,
+        "net": 21.54,
+        "dd": 7.464977176137229,
+        "trades": 25,
+        "don": -5.34,
+        "boll": 26.88,
+        "max_loss_fraction": 0.009753688499290071
+      },
+      {
+        "id": 2,
+        "net": 33.47,
+        "dd": 4.6286136105181805,
+        "trades": 36,
+        "don": -0.22,
+        "boll": 33.69,
+        "max_loss_fraction": 0.009474906779142965
+      },
+      {
+        "id": 3,
+        "net": 26.17,
+        "dd": 5.220619050470144,
+        "trades": 24,
+        "don": -0.71,
+        "boll": 26.88,
+        "max_loss_fraction": 0.009661638809620865
+      },
+      {
+        "id": 4,
+        "net": 14.65,
+        "dd": 4.624623426371185,
+        "trades": 21,
+        "don": 4.13,
+        "boll": 10.52,
+        "max_loss_fraction": 0.009721634004543176
+      },
+      {
+        "id": 5,
+        "net": -15.03,
+        "dd": 6.052804885350062,
+        "trades": 13,
+        "don": -13.38,
+        "boll": -1.65,
+        "max_loss_fraction": 0.009661638809620865
+      }
+    ]
+  },
+  "selection": {
+    "pair": [
+      0,
+      1
+    ],
+    "reserve": 0.35,
+    "reason": "Predeclared rule: passing pair with highest normal net; .40 has higher stress net and lower stress DD but is not selected by existing rule.",
+    "frozen": true
+  },
+  "limitations": [
+    "Same training period reused; not independent",
+    "Stress changes both modeled costs and time offset; time hypothesis unverified",
+    "July holdout consumed; laptop1 local real tick cache July–November only",
+    "Risk reserve is not a guarantee against price gaps"
+  ],
+  "activation_allowed": false
+}
