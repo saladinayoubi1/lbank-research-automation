@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "candidate_audit_commit": "20808216dcc53f5a06be9e853f95e78c4070d06e",
+  "frozen_pair": [
+    0,
+    1
+  ],
+  "reserve_per_oz": 0.35,
+  "training_end": "2026-11-28",
+  "holdout": {
+    "status": "BLOCKED_NO_VERIFIED_FRESH_REAL_TICK_PERIOD",
+    "july": "Consumed by previous holdout; not reused",
+    "june": "No 202606.tkc on either device in searched terminal directories; existing June-July test configs and tester logs report real ticks begin 2026-07-06",
+    "prospective": "Proposed 2026-12-01 to 2026-12-31, after complete session data becomes available; keep parameters unchanged",
+    "gates": [
+      "verified genuine tick coverage and clock assumptions",
+      "positive net",
+      "zero risk-reserve overruns, admission violations, unresolved positions and ledger mismatches",
+      "peak drawdown below policy halt threshold",
+      "independent review and shared virtual ledger restart reconciliation"
+    ]
+  },
+  "activation_allowed": false
+}
