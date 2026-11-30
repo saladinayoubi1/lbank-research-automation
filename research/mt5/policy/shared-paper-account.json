@@ -34,7 +34,7 @@
     "prevent_duplicate_allocations": true,
     "portfolio_backtest_required": true
   },
-  "implementation_status": "V2_COMPLETE_V3_TRAINING_QUEUE_STARTED_FORWARD_LOCKED",
+  "implementation_status": "V3_TRAINING_AUDITED_CANDIDATE_FROZEN_FRESH_HOLDOUT_REQUIRED_FORWARD_LOCKED",
   "migration": "Do not activate independent paper adapters with separate balances. Require shared ledger, portfolio sizing, concurrency and restart QA before activation.",
   "implementation_evidence": "research/mt5/evidence/shared-portfolio-v1-selftest-20261130.json",
   "combined_evidence": "research/mt5/evidence/shared-portfolio-v1-combined-audit-20261130.json",
@@ -42,5 +42,6 @@
   "holdout_evidence": "research/mt5/evidence/shared-portfolio-v1-holdout-audit-20261130.json",
   "next_matrix": "research/mt5/evidence/shared-portfolio-v2-matrix-plan-20261130.json",
   "retry_evidence": "research/mt5/evidence/shared-portfolio-v2-sequential-retry-20261130.json",
-  "v3_evidence": "research/mt5/evidence/shared-portfolio-v3-matrix-plan-20261130.json"
+  "v3_evidence": "research/mt5/evidence/shared-portfolio-v3-matrix-plan-20261130.json",
+  "v3_audit": "research/mt5/evidence/shared-portfolio-v3-complete-audit-20261130.json"
 }
