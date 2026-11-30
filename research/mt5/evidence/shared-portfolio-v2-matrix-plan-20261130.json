@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "97da1f5119bce8fb2df73627b5a9653593595f52",
+  "binary_sha256": "d3c82dfafe95469fc301f7d23e50d8374a7ff32145b10c3d3693aca2ae86ea63",
+  "compile": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "tag": "MQDEMO_SHARED_AUGNOV26_V2",
+  "pid": 10936,
+  "status": "LAUNCHED_NOT_VERIFIED_COMPLETE",
+  "scope": "TRAINING_ONLY_HISTORICAL",
+  "period": [
+    "2026-08-01",
+    "2026-11-28"
+  ],
+  "scenarios": [
+    {
+      "id": 0,
+      "reserve": 0.25,
+      "priority": "DONCHIAN",
+      "stress": false
+    },
+    {
+      "id": 1,
+      "reserve": 0.25,
+      "priority": "BOLLINGER",
+      "stress": false
+    },
+    {
+      "id": 2,
+      "reserve": 0.5,
+      "priority": "DONCHIAN",
+      "stress": false
+    },
+    {
+      "id": 3,
+      "reserve": 0.25,
+      "priority": "DONCHIAN",
+      "stress": true
+    },
+    {
+      "id": 4,
+      "reserve": 0.5,
+      "priority": "DONCHIAN",
+      "stress": true
+    },
+    {
+      "id": 5,
+      "reserve": 0.25,
+      "priority": "BOLLINGER",
+      "stress": true
+    }
+  ],
+  "checks": [
+    "V1 parity for S0 and S3",
+    "audit all events and risk admissions",
+    "compare reserve and priority in paired scenarios",
+    "require no realized risk overruns; cannot guarantee against gaps",
+    "rerun native selftests for V2 before any release"
+  ],
+  "holdout": "July 6-31 consumed and failed; do not tune using it; new independent period required",
+  "activation_allowed": false
+}
