@@ -1,0 +1,29 @@
+{
+  "status": "SELFTEST_PASS_ACTIVATION_HOLD",
+  "source_commit": "23928277aeaa5228f5d17de542675dc681b23a4a",
+  "source_blob": "85ebf29c14bd688e769bee1020e0d6a6df2cc15a",
+  "binary_sha256": "244f2c1940d87b5796510124242d16455de6bea728ccec4f5270215ebee57736",
+  "compile": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "native_tester": {
+    "date": "2026-11-30",
+    "run_tag": "MQDEMO_DONCHIAN_REFERENCE_PAPER_SELFTEST",
+    "marker": "BR_PAPER_SELFTEST_RESULT PASS",
+    "checks": 23,
+    "result": 1,
+    "virtual_balance": 500,
+    "scope": "SELFTEST_ONLY"
+  },
+  "activation_allowed": false,
+  "installed_locked_binary": true,
+  "remaining": [
+    "independent QA",
+    "combined cost/clock stress failure",
+    "verified clock and commission",
+    "holdout coverage",
+    "forward tick fidelity/restart reconciliation"
+  ],
+  "no_broker_orders": true
+}
