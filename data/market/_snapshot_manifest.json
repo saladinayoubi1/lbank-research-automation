@@ -3,7 +3,7 @@
   "file_count": 21,
   "files": [
     {
-      "bytes": 419735,
+      "bytes": 490825,
       "columns": [
         "timestamp",
         "open",
@@ -15,16 +15,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-12-19T08:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "aero_usdt/hour1.parquet",
-      "rows": 14400,
+      "rows": 17343,
       "schema_ok": true,
-      "sha256": "bb19313aed91138543ce66c46d2515430af9f5cbd40b67179425488cadc04802",
+      "sha256": "f11165fbd98ec49576494364d3bb2673639f4c2cf0105d3ef2d2411c16ed79ee",
       "symbol": "aero_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 129639,
+      "bytes": 151699,
       "columns": [
         "timestamp",
         "open",
@@ -36,16 +36,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-12-19T08:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "aero_usdt/hour4.parquet",
-      "rows": 3603,
+      "rows": 4339,
       "schema_ok": true,
-      "sha256": "ae606561e8763899b95787166c8f38a5d1b7ae524321a83be8464e4b16d9106d",
+      "sha256": "2055166bd81190d5df8bea5c106c0afb590cba0b98d150d4bacafc3fae8286f6",
       "symbol": "aero_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 1509790,
+      "bytes": 1628048,
       "columns": [
         "timestamp",
         "open",
@@ -57,16 +57,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-12-19T08:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "aero_usdt/minute15.parquet",
-      "rows": 57533,
+      "rows": 63531,
       "schema_ok": true,
-      "sha256": "7db3d81ffbad761544a6c5c098b2c93d42f93fb027cc7f90fbf9cc4726ecc8b0",
+      "sha256": "e00ce587974b974254a692496e3657416e86882829a61f3340b5e4cee92f4163",
       "symbol": "aero_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 426290,
+      "bytes": 560504,
       "columns": [
         "timestamp",
         "open",
@@ -78,16 +78,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-05-16T07:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "agt_usdt/hour1.parquet",
-      "rows": 10859,
+      "rows": 13803,
       "schema_ok": true,
-      "sha256": "90842e2e675e8edd540a657f5b78be66f43b3f944819b44cf3455fa5d821acb8",
+      "sha256": "9ba81f3ca19bcc34cf7cc8609dbcb555c9a2f3592015527f8eb79c37e9ae2e77",
       "symbol": "agt_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 125874,
+      "bytes": 160191,
       "columns": [
         "timestamp",
         "open",
@@ -99,16 +99,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-05-16T04:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "agt_usdt/hour4.parquet",
-      "rows": 2716,
+      "rows": 3452,
       "schema_ok": true,
-      "sha256": "261911df893eb3fddea345a7103550d27815c25373e43c4178215b518d5078d9",
+      "sha256": "6e8265d2e89adb22b3a1115b34ee4ac3b69db4b567900ff1f2785f1f6b3c6268",
       "symbol": "agt_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 1334191,
+      "bytes": 1498550,
       "columns": [
         "timestamp",
         "open",
@@ -120,16 +120,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-05-16T07:15:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "agt_usdt/minute15.parquet",
-      "rows": 43409,
+      "rows": 49404,
       "schema_ok": true,
-      "sha256": "7bf2729db1f7bf5b15c5d5f04932e8af261580740fb41fe54eb867fb43ce0788",
+      "sha256": "d21af7f3aa2b32cc92c6d9aa1dbb1dabf5b295fb7e4d3321b18f93dc0d962d7c",
       "symbol": "agt_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 1921393,
+      "bytes": 2033331,
       "columns": [
         "timestamp",
         "open",
@@ -141,16 +141,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "btc_usdt/hour1.parquet",
-      "rows": 40391,
+      "rows": 43334,
       "schema_ok": true,
-      "sha256": "16c3b56d30aeca8ad732aac799984eee81c5c24ad56d3b5feb8949b1944e6597",
+      "sha256": "1956618485be09faa59d2b6f527fcefb76756b0dc01edcd1fbde4b151432280f",
       "symbol": "btc_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 407940,
+      "bytes": 437577,
       "columns": [
         "timestamp",
         "open",
@@ -162,16 +162,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "btc_usdt/hour4.parquet",
-      "rows": 10097,
+      "rows": 10833,
       "schema_ok": true,
-      "sha256": "110533da7a93cb59f2d37a1ca116f7d2b97dfc93202a75df2d8b98e39a44317f",
+      "sha256": "55b648c716222fee472ccfb321d776b84d2b33313d68d87d909c2935c317028d",
       "symbol": "btc_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 6816217,
+      "bytes": 6820728,
       "columns": [
         "timestamp",
         "open",
@@ -183,16 +183,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "btc_usdt/minute15.parquet",
-      "rows": 161468,
+      "rows": 167465,
       "schema_ok": true,
-      "sha256": "979fda4955cafef8e444319634d6a04989948968fcb010c28ed6e74b1dc27c11",
+      "sha256": "e4a1bfc86743f8ef27f5b03a79133e5ed1442374685eccf436d66eb2e7bf4b1f",
       "symbol": "btc_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 1524858,
+      "bytes": 1600278,
       "columns": [
         "timestamp",
         "open",
@@ -204,16 +204,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "eth_usdt/hour1.parquet",
-      "rows": 40385,
+      "rows": 43326,
       "schema_ok": true,
-      "sha256": "688418882d1e90eefeedc7e581b09d27637ca2bfd95887c1b6548f3ced3faadd",
+      "sha256": "3f28d44ac27d4d4d09cb3cc201e884e1f5d0ed67e74383ae6319777c2ba1c566",
       "symbol": "eth_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 377482,
+      "bytes": 404038,
       "columns": [
         "timestamp",
         "open",
@@ -225,16 +225,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "eth_usdt/hour4.parquet",
-      "rows": 10100,
+      "rows": 10836,
       "schema_ok": true,
-      "sha256": "958e80d2d92fbbfb32fcf72f466644d2d7e943ef67fe079f38920a24ba04b0e9",
+      "sha256": "cd9cd51483ab3b0eedfee3799efebdcaca9285caf7eaea92a9a3810537040f94",
       "symbol": "eth_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 5522913,
+      "bytes": 5583560,
       "columns": [
         "timestamp",
         "open",
@@ -246,16 +246,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2022-01-01T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "eth_usdt/minute15.parquet",
-      "rows": 161431,
+      "rows": 167425,
       "schema_ok": true,
-      "sha256": "385c5355d1b3c605fe39895d0d4d5316a550a96a190993dfdf0853a8704776de",
+      "sha256": "f7fc3dfcb7f45858df7de154339ef56c1e389e7862ee0c967f8dfa78c84c961b",
       "symbol": "eth_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 406581,
+      "bytes": 504000,
       "columns": [
         "timestamp",
         "open",
@@ -267,16 +267,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-02-11T06:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "layer_usdt/hour1.parquet",
-      "rows": 13108,
+      "rows": 16049,
       "schema_ok": true,
-      "sha256": "e3923ea537dd89b37117677f48e3f0885c743170bb6d61cddd7293afd69a6522",
+      "sha256": "0d1a5aa6dde6ad65eb25d0ce7a59a930fc47a8988cf12e945c1930dbd8d7c7a6",
       "symbol": "layer_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 128141,
+      "bytes": 159143,
       "columns": [
         "timestamp",
         "open",
@@ -288,16 +288,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-02-11T04:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "layer_usdt/hour4.parquet",
-      "rows": 3279,
+      "rows": 4014,
       "schema_ok": true,
-      "sha256": "073a5d25d65ccad81fc2685aecd623414682219243825c8b779f48dae3492251",
+      "sha256": "3de5cc0cd0d2c59bd2a3fb6e16405b3624c70a83dbefba54858f00e00f3aca56",
       "symbol": "layer_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 1361613,
+      "bytes": 1484656,
       "columns": [
         "timestamp",
         "open",
@@ -309,16 +309,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2025-02-11T06:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "layer_usdt/minute15.parquet",
-      "rows": 52413,
+      "rows": 58407,
       "schema_ok": true,
-      "sha256": "568fb099a320572ae295e68e7c7fa7eb1838338a5e6ee56f468b418d45fbea6c",
+      "sha256": "92b4988f418c8498f53f81fe788a25c9e891289f9a3322e8cc95417d0231bbea",
       "symbol": "layer_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 1104106,
+      "bytes": 1237704,
       "columns": [
         "timestamp",
         "open",
@@ -330,16 +330,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-02-09T06:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "pbu_usdt/hour1.parquet",
-      "rows": 21941,
+      "rows": 24885,
       "schema_ok": true,
-      "sha256": "55f9b9e6bb65c0f52adfc12da36306f4efcb25169d595efdcb86ce7538890185",
+      "sha256": "6fd5b2c4852dc039ce7d8b45e65117a34e8c202d402792f95c088b68d4a42d15",
       "symbol": "pbu_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 286311,
+      "bytes": 323381,
       "columns": [
         "timestamp",
         "open",
@@ -351,16 +351,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-02-09T04:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "pbu_usdt/hour4.parquet",
-      "rows": 5487,
+      "rows": 6223,
       "schema_ok": true,
-      "sha256": "03873666dfd76c855d5e538fc6f47ba45337fda6c75f9e17fa509e1bb3c8d2a5",
+      "sha256": "bec7846fe9c374d05fa539242ea5451327d73bbe29d3fe75e3700a0f4a4b7d2e",
       "symbol": "pbu_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 4272234,
+      "bytes": 4430980,
       "columns": [
         "timestamp",
         "open",
@@ -372,16 +372,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-02-09T06:15:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "pbu_usdt/minute15.parquet",
-      "rows": 87668,
+      "rows": 93668,
       "schema_ok": true,
-      "sha256": "b6ce83c7dd833486ff00625f4378c9568d50a0b7db1890197d87399b39300088",
+      "sha256": "f43a9d320cf1afa98ee52b7158746491207d439cea108532658c0550d94d011a",
       "symbol": "pbu_usdt",
       "timeframe": "minute15"
     },
     {
-      "bytes": 731936,
+      "bytes": 883696,
       "columns": [
         "timestamp",
         "open",
@@ -393,16 +393,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-10-21T03:00:00+00:00",
-      "last_candle_utc": "2026-08-11T18:00:00+00:00",
+      "last_candle_utc": "2026-12-12T10:00:00+00:00",
       "path": "udoge_usdt/hour1.parquet",
-      "rows": 15818,
+      "rows": 18762,
       "schema_ok": true,
-      "sha256": "df6341e558df6910890f3f15d120741ee48a1904a651c73f475f96cd52cf98b2",
+      "sha256": "dc0ec256ced308eb5b4e1c367a7d208376f28d25b35ab8c8847b6b09002b4924",
       "symbol": "udoge_usdt",
       "timeframe": "hour1"
     },
     {
-      "bytes": 192069,
+      "bytes": 231429,
       "columns": [
         "timestamp",
         "open",
@@ -414,16 +414,16 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-10-21T00:00:00+00:00",
-      "last_candle_utc": "2026-08-11T16:00:00+00:00",
+      "last_candle_utc": "2026-12-12T08:00:00+00:00",
       "path": "udoge_usdt/hour4.parquet",
-      "rows": 3957,
+      "rows": 4693,
       "schema_ok": true,
-      "sha256": "097f1d769d0ec34c7a3cfd55aa2a3fb9126855e1f36b813f235d454229374b31",
+      "sha256": "907388784f46ca2adab692dd3b601e9831754b6f444cf74ff4c99eab8104dcf0",
       "symbol": "udoge_usdt",
       "timeframe": "hour4"
     },
     {
-      "bytes": 2747198,
+      "bytes": 3019481,
       "columns": [
         "timestamp",
         "open",
@@ -435,17 +435,17 @@
         "timeframe"
       ],
       "first_candle_utc": "2024-10-21T03:45:00+00:00",
-      "last_candle_utc": "2026-08-11T18:15:00+00:00",
+      "last_candle_utc": "2026-10-13T06:15:00+00:00",
       "path": "udoge_usdt/minute15.parquet",
-      "rows": 63207,
+      "rows": 69207,
       "schema_ok": true,
-      "sha256": "8375156c037490cb387e690b9816e1e6e5fdb762ec83d6c0b9676cb95d81ef7c",
+      "sha256": "e3325144c0c99dbecfb9e14cd31b61e443193065f38174a86a27ed015d11c9cf",
       "symbol": "udoge_usdt",
       "timeframe": "minute15"
     }
   ],
-  "generated_at_utc": "2026-08-11T18:28:50.775347+00:00",
-  "source_commit": "524cdf6bb0fce978187d499431f8fbcd5f7adbd1",
-  "total_bytes": 31746511,
-  "total_rows": 823270
+  "generated_at_utc": "2026-12-12T10:43:38.196206+00:00",
+  "source_commit": "3c3461c4e39801232b64f1016cc48edc0ae6b0c5",
+  "total_bytes": 33643799,
+  "total_rows": 890999
 }
